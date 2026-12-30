@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private notebook editor</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/editor.css">
+<script defer src="/editor.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="/">Research Second Brain</a><span>Private editor</span><button id="logout" hidden>Sign out</button></header>
+<main class="note-page">
+<section id="library"><h1>My notes</h1><p>Edits stay in Obsidian until you approve a version.</p><div id="items"></div></section>
+<div id="toolbar" hidden><button id="back">All notes</button><button id="toggle">Edit</button><button id="approve">Approve this version</button></div>
+<p role="status" id="status"></p>
+<article id="fields" hidden></article>
+<iframe title="Article preview" id="preview" sandbox="allow-scripts" hidden></iframe>
+</main>
+</body>
+</html>

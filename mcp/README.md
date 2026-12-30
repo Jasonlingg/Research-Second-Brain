@@ -80,6 +80,60 @@ Example: “Use research-memory to save this post about encoder runtimes, includ
 what applies to our paper extractor and what still needs checking.” Later ask:
 “What did we save about encoder runtimes?” Private notes stay outside Git.
 
+## Edit a note in the browser
+
+Run this from your checkout on your own computer.
+
+```bash
+python scripts/mcp/note_editor.py --notes-vault "/path/to/Research Notes" --open
+```
+
+The server listens only on loopback. Anyone with the private launch link and
+access to that local server can edit, so keep the link private. Stop the server
+with Ctrl+C to invalidate it. No editor files ship to GitHub Pages.
+
+Pick a note, click **Edit**, and type between the protected figure blocks.
+The editor autosaves to Obsidian after a short pause. **Preview** waits for
+the save and renders the saved Markdown. If another app changed the note,
+copy your edits before reloading. Approval captures only the reviewed version.
+Add `--auto-publish` at launch to enable **Publish this version** after confirmation.
+That pushes the approved feed, including other previously approved notes.
+
+### Open the editor from another device
+
+The public `/admin/` page is a sign-in link. The editor runs on the machine
+that holds your notes. Keep that machine awake. Use a dedicated HTTPS hostname
+for the editor, separate from the public blog and any other apps.
+
+1. Point a trusted HTTPS reverse proxy or tunnel at `127.0.0.1:8943`. Preserve
+   the external Host header, disable caching and avoid logging callback query
+   strings. Use request limits and rate limiting at the proxy. Never forward
+   the private preview server or the plain local editor.
+2. [Register a GitHub OAuth app](https://github.com/settings/applications/new)
+   with homepage `https://editor.example.org` and callback
+   `https://editor.example.org/admin/callback`. Replace that example hostname
+   everywhere. No repository permission is needed for sign-in.
+3. Supply `ADMIN_GITHUB_CLIENT_ID` and `ADMIN_GITHUB_CLIENT_SECRET` only in
+   the editor process environment. Set `ADMIN_GITHUB_USER_ID` to your numeric
+   GitHub user ID if different from this notebook's owner (105073210).
+   Keep secrets out of Git, Pages, client JavaScript and chat.
+4. Start the editor in GitHub mode.
+
+```bash
+python scripts/mcp/note_editor.py --notes-vault "/path/to/Research Notes" \
+  --github-origin https://editor.example.org --port 8943
+```
+
+5. Set the GitHub Actions repository **variable** `NOTEBOOK_ADMIN_ORIGIN` to
+   the same HTTPS origin without a trailing slash. Run the Pages workflow.
+   Visit the blog’s `/admin/` path. With no variable the page stays inactive.
+
+GitHub mode disables local bearer-link authentication. Only the allowed account
+receives an eight-hour session. Sign out or restart the server to revoke it.
+The GitHub login token is used only to identify you. Publishing still uses
+the host’s Git credentials and requires explicit approval and `--auto-publish`
+for a push. Do not reuse a proxy port for an unauthenticated service.
+
 ## Add a post without editing the frontend
 
 1. Ask your assistant to save a paper or idea with `research-memory`. It writes

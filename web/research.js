@@ -39,7 +39,6 @@
   buttons.forEach((button, i) => button.addEventListener("click", () => compare(i)));
   compare(0);
 
-  // Shared components: adding content never requires a new layout or renderer.
   function postPreview(item, href) {
     const cover = el("a", null, "post-preview"); cover.href = href;
     cover.setAttribute("aria-label", `Read ${item.title}`);
@@ -129,17 +128,13 @@
       count.textContent = "Public research could not be loaded";
       const retry = el("button", "Retry", "research-retry"); retry.type = "button";
       retry.addEventListener("click", load);
-      entries.replaceChildren(retry);
+      entries.querySelector(".research-retry")?.remove();
+      entries.prepend(retry);
     }
   }
   query.addEventListener("input", render);
   kind.addEventListener("change", render);
-  const revealAbout = () => {
-    const about = document.getElementById('about');
-    const target = document.getElementById(location.hash.slice(1));
-    if (about && target && about.contains(target)) about.open = true;
-  };
-  window.addEventListener('hashchange', revealAbout);
-  revealAbout();
+  // Links to the old sections on this page now live on their own page.
+  if (["#about", "#setup"].includes(location.hash)) location.replace("about/" + (location.hash === "#setup" ? "#setup" : ""));
   load();
 })();

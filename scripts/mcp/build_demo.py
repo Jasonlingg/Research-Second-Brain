@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 from html import escape
 from string import Template
@@ -180,10 +181,33 @@ def build(output: Path, *, snapshot=None) -> None:
         shutil.copyfile(ROOT / "web" / name, output / name)
     if snapshot is not None:
         (output / "research.json").write_text(json.dumps(snapshot, ensure_ascii=False))
+    entries = json.loads((output / "research.json").read_text())["entries"]
+    links = "".join(
+        f'<article class="dispatch"><h3><a href="notes/{entry["id"]}/">{escape(entry["title"])}</a></h3>'
+        f'<p>{escape(entry["summary"])}</p></article>'
+        for entry in sorted(entries, key=lambda item: item["date"] or "", reverse=True)
+    )
+    index = output / "index.html"
+    index.write_text(index.read_text().replace("<!--note-index-->", links))
     for identity, html in pages.items():
         directory = output / "notes" / identity
         directory.mkdir(parents=True)
         (directory / "index.html").write_text(html)
+    admin = os.getenv("NOTEBOOK_ADMIN_ORIGIN", "")
+    if admin and not re.fullmatch(r"https://[a-z0-9.-]+(?::[0-9]+)?", admin):
+        raise ValueError("NOTEBOOK_ADMIN_ORIGIN must be a dedicated HTTPS origin")
+    link = (f'<a href="{admin}/admin/">Continue with GitHub</a>' if admin else
+            '<p>Remote editing has not been configured.</p>')
+    (output / "admin").mkdir()
+    (output / "admin/index.html").write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">'
+        '<title>Private editor · Research Second Brain</title><link rel="stylesheet" href="../styles.css">'
+        '<main class="note-page"><article><a class="wordmark" href="../">Research Second Brain</a>'
+        '<h1>Private editor</h1>' + link + '</article></main></html>')
+    (output / "about").mkdir()
+    shutil.copyfile(ROOT / "web/about.html", output / "about/index.html")
     demo = ROOT / "release/hackathon-research-mcp/demo.json"
     shutil.copyfile(demo, output / "demo.json")
     study = output / "case-study"

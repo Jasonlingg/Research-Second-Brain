@@ -15,7 +15,7 @@
     <a class="wordmark" href="./" aria-label="Research Second Brain home">Research Second Brain</a>
     <nav aria-label="Main navigation">
       <a href="#research">Research</a>
-      <a href="#about">About</a>
+      <a href="about/">How it works</a>
       <a href="case-study/">QASPER Agent Bench</a>
       <a href="https://github.com/Jasonlingg/Research-Second-Brain">GitHub</a>
     </nav>
@@ -25,14 +25,14 @@
     <section class="intro" aria-labelledby="intro-title">
       <p class="author-line">Jason Ling / Research notebook</p>
       <h1 id="intro-title">Research Engineering</h1>
-      <p class="lede">Personal blog of things I’m looking into!</p>
+      <p class="lede">I’m Jason. I write about the papers I’m reading and what happens when I try the ideas on my own models.</p>
     </section>
 
     <section id="qwen-study" aria-labelledby="qwen-study-title">
       <div>
         <p class="eyebrow">QASPER Agent Bench / Qwen3-8B</p>
-        <h2 id="qwen-study-title">Can 106 training actions make a paper agent more reliable?</h2>
-        <p>After supervised fine-tuning, Qwen completed 39 of 40 runs without recorded errors, up from 18. Supported answers stayed at 3 of 20.</p>
+        <h2 id="qwen-study-title">I fine-tuned Qwen on 106 actions from 35 paper-reading sessions</h2>
+        <p>I ran the same 40 paper questions twice. Runs without errors went from 18 to 39, but Qwen still gave a supported answer on just 3 of the 20 answerable questions.</p>
         <a class="action" href="case-study/">Explore the experiment ↗</a>
       </div>
       <div class="comparison">
@@ -46,7 +46,7 @@
 
     <section id="research" class="research" aria-labelledby="research-title">
       <div class="section-heading">
-        <h2 id="research-title">Research library</h2>
+        <h2 id="research-title">My notes</h2>
         <span id="research-date" class="status"></span>
       </div>
       <div class="research-controls">
@@ -54,62 +54,10 @@
         <select id="research-kind" aria-label="Filter by type" disabled><option value="all">All entries</option><option value="Exploring">Reading notes</option><option value="Experiment">Experiments</option></select>
         <span id="research-count" class="quiet" role="status"></span>
       </div>
-      <div id="research-entries" class="dispatches" aria-label="Research posts"></div>
+      <div id="research-entries" class="dispatches" aria-label="Research posts"><!--note-index--></div>
       <p id="research-scope" class="quiet">Published summaries only — no live access to my private MCP store or Obsidian vault</p>
       <noscript><p><a href="research.json">Read the public research snapshot</a></p></noscript>
     </section>
-
-    <details id="about" class="about-notebook">
-      <summary>About this notebook and the MCP</summary>
-    <section class="features" aria-labelledby="features-title">
-      <h2 id="features-title">Included features</h2>
-      <ul>
-        <li><strong>arXiv search and reading</strong> — Find papers, follow available citations, cache paper text and inspect exact passages</li>
-        <li><strong>Research memory</strong> — Import selected Markdown or JSON notes and search saved experiments across sessions</li>
-        <li><strong>Evidence-linked records</strong> — Save findings, results and decisions with source references and revision history</li>
-        <li><strong>Memory review</strong> — Ask your assistant to check past records against their sources and draft a proposed update</li>
-        <li><strong>Obsidian notes</strong> — With a configured note folder, MCP writes Markdown directly and reads your edits; experiment records also have a generated reading view</li>
-      </ul>
-      <p class="quiet">All included in the same server. Paper search and uncached downloads need internet access.
-        No separate arXiv MCP installation is needed. Review drafts are saved only when explicitly requested.</p>
-    </section>
-
-    <section class="features" aria-labelledby="use-case-title">
-      <h2 id="use-case-title">Save something you read, find it when you need it</h2>
-      <p>Share a paper, article or LinkedIn post with your connected assistant.
-        Include the relevant text or a screenshot if the link is inaccessible.</p>
-      <p><strong>Now:</strong> “Save this runtime comparison as a research note for our paper extractor.
-        Keep the source link, why it might matter and what needs checking.”</p>
-      <p><strong>Later:</strong> “What did we save about encoder runtimes, and does it apply to this experiment?”</p>
-      <p class="quiet">Your assistant reads the source and explicitly saves a note through MCP.
-        arXiv tools are included; general web reading uses your assistant's own tools.
-        Notes stay local and can be browsed in Obsidian. Saved claims remain unreviewed until checked.</p>
-    </section>
-
-    <p><a href="research-mcp/">View a recorded MCP example</a></p>
-
-    <section id="setup" class="setup" aria-labelledby="setup-title">
-      <div>
-        <h2 id="setup-title">Run the MCP server</h2>
-        <p>Run Research Second Brain locally and connect it to an MCP client. Your assistant can find past attempts,
-          inspect papers, and save research records. Successful saves refresh a linked Obsidian reading vault.</p>
-        <a class="text-link" href="https://github.com/Jasonlingg/Research-Second-Brain/blob/main/mcp/README.md">Installation and client configuration</a>
-      </div>
-      <div class="terminal">
-        <p>Run from the repository root</p>
-        <pre><code>python -m pip install -e '.[mcp,vault]'
-python scripts/mcp/research_justification_mcp.py</code></pre>
-        <p>The second command is the stdio server your client launches.</p>
-      </div>
-    </section>
-
-    <section class="notes" aria-label="Scope and research background">
-      <div><h3>Current limitations</h3>
-        <p>Recall currently uses word overlap. Exact quotes and hashes establish provenance, not whether a conclusion is supported.
-          Only the configured Markdown note folder is read directly; other personal notes require explicit import. Public notes require approval. A small pilot did not establish an advantage over web research plus Markdown.</p>
-      </div>
-    </section>
-    </details>
   </main>
   <footer><span>Research Second Brain</span><a href="https://github.com/Jasonlingg/Research-Second-Brain">Source and documentation</a></footer>
 </body>

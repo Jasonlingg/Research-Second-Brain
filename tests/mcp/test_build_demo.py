@@ -27,9 +27,13 @@ def test_public_site_keeps_saved_receipts_and_study_data(tmp_path):
         ROOT / "release/hackathon-research-mcp/demo.json").read_bytes()
     assert (output / "research.json").read_bytes() == (ROOT / "web/research.json").read_bytes()
     homepage = (output / "index.html").read_text()
+    for entry in json.loads((output / "research.json").read_text())["entries"]:
+        assert escape(entry["title"]) in homepage
+        assert f'notes/{entry["id"]}/' in homepage
     assert 'id="recorded-demo"' not in homepage
     assert 'src="app.js"' not in homepage
-    assert 'href="research-mcp/"' in homepage
+    assert 'href="about/"' in homepage
+    assert 'href="../research-mcp/"' in (output / "about/index.html").read_text()
     recorded = (output / "research-mcp/index.html").read_text()
     assert 'id="recorded-demo"' in recorded
     assert 'src="../app.js"' in recorded
@@ -48,7 +52,7 @@ def test_public_site_keeps_saved_receipts_and_study_data(tmp_path):
     expected_notes = {f"notes/{entry['id']}/index.html" for entry in
                       json.loads((ROOT / 'web/research.json').read_text())['entries']}
     assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == {
-        "ridge.svg", "figure.html", "figures.js", "labs.js", "index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
+        "ridge.svg", "figure.html", "figures.js", "labs.js", "index.html", "about/index.html", "admin/index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
         "case-study/rl.html", "case-study/data.json", "rl.html", "research-mcp/index.html", "research-mcp/demo.json",
     } | expected_notes
     for identity, page in note_pages().items():
@@ -162,3 +166,14 @@ def test_lab_examples_pass_through_the_markdown_renderer_as_inert_data():
     }
     payload = json.dumps({'title': '"><script>alert(1)</script>'})
     assert '<script>' not in build_demo.note_figure('lab', [payload])
+
+
+def test_admin_page_only_links_to_the_configured_https_origin(tmp_path, monkeypatch):
+    monkeypatch.setenv('NOTEBOOK_ADMIN_ORIGIN', 'https://editor.example.org')
+    build(tmp_path / 'site')
+    page = (tmp_path / 'site/admin/index.html').read_text()
+    assert 'href="https://editor.example.org/admin/"' in page
+    assert 'editor.js' not in page
+    monkeypatch.setenv('NOTEBOOK_ADMIN_ORIGIN', 'javascript:alert(1)')
+    with pytest.raises(ValueError):
+        build(tmp_path / 'unsafe')

@@ -38,6 +38,8 @@ jobs:
         run: sha256sum --check SHA256SUMS
       - uses: actions/configure-pages@v5
       - name: Build the read-only product walkthrough and saved case study
+        env:
+          NOTEBOOK_ADMIN_ORIGIN: ${{ vars.NOTEBOOK_ADMIN_ORIGIN }}
         run: |
           python -I -S scripts/mcp/build_demo.py --output _site
           python -m pip install playwright==1.58.0

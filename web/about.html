@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the research MCP works, how I write posts with AI, and where the ideas came from.">
+  <title>How it works · Research Second Brain</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../figures.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../" aria-label="Research Second Brain home">Research Second Brain</a>
+    <nav aria-label="Main navigation">
+      <a href="../#research">Research</a>
+      <a href="./" aria-current="page">How it works</a>
+      <a href="../case-study/">QASPER Agent Bench</a>
+      <a href="https://github.com/Jasonlingg/Research-Second-Brain">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="note-page">
+    <article>
+      <h1>How this blog works</h1>
+      <p class="dispatch-summary">I pick the topics, run the experiments and bring the opinions. AI helps me read, draws the diagrams and drafts the explanations.</p>
+      <div class="note-copy">
+        <h2 id="posts">How I make a post</h2>
+        <ol class="note-flow">
+          <li><span>I type rough thoughts</span></li>
+          <li><span>AI asks me questions</span></li>
+          <li><span>I answer</span></li>
+          <li><span>AI drafts the explanation and figures</span></li>
+          <li><span>I edit and approve</span></li>
+        </ol>
+        <p>I start with plain text: a link, something I tried, or something I don’t get. Then the AI asks things like:</p>
+        <ul>
+          <li>What did you expect to happen?</li>
+          <li>What surprised you?</li>
+          <li>What would you do differently?</li>
+          <li>What are you still unsure about?</li>
+        </ul>
+        <p>My answers are the part a paper summary can’t give you. If I have a view on something, it goes under <strong>My take</strong>. The AI doesn’t get to make one up for me, so if that section is missing, I haven’t written one.</p>
+        <p>The earlier posts came before this process. I chose the topics and sources, and AI wrote most of the explanations.</p>
+
+        <h2 id="mcp">How the MCP works</h2>
+        <p>MCP is a standard way to give an AI assistant tools. Mine runs on my computer and lets the assistant search arXiv, read papers and work with my notes. Pick a path:</p>
+        <div class="system-view" data-system="{&quot;routes&quot;: [{&quot;choice&quot;: &quot;Save a paper&quot;, &quot;input&quot;: &quot;I paste a link&quot;, &quot;action&quot;: &quot;Assistant reads it through the MCP&quot;, &quot;output&quot;: &quot;Private note in Obsidian&quot;, &quot;why&quot;: &quot;The note keeps the source link and paper version, so I can go back to the exact passage.&quot;}, {&quot;choice&quot;: &quot;Use it later&quot;, &quot;input&quot;: &quot;I ask about an experiment&quot;, &quot;action&quot;: &quot;Assistant searches my notes&quot;, &quot;output&quot;: &quot;Old notes with their sources&quot;, &quot;why&quot;: &quot;Search matches words for now, so it can miss a note that uses different wording.&quot;}, {&quot;choice&quot;: &quot;Publish&quot;, &quot;input&quot;: &quot;I approve one exact note&quot;, &quot;action&quot;: &quot;The MCP pushes that version&quot;, &quot;output&quot;: &quot;The website rebuilds&quot;, &quot;why&quot;: &quot;Saving never publishes. If I edit the note afterwards, the edit stays private until I approve it again.&quot;}]}"></div>
+        <noscript><p>I share a link, the assistant reads it through the MCP, and a private note is saved to Obsidian. Nothing is published until I approve that exact version.</p></noscript>
+        <ul>
+          <li><strong>Papers:</strong> find them on arXiv, follow citations and open exact passages.</li>
+          <li><strong>Notes:</strong> Markdown files in one Obsidian folder. I can edit them by hand and the assistant sees the changes.</li>
+          <li><strong>Experiments:</strong> results and decisions, saved with their sources and history.</li>
+          <li><strong>Figures:</strong> templates for the diagrams, charts and sliders in these posts.</li>
+        </ul>
+        <p><a href="../research-mcp/">See a recorded example</a></p>
+        <h3>What it can’t do yet</h3>
+        <p>A saved quote shows where a claim came from. It doesn’t show the claim is right. In a small pilot, the MCP didn’t show an advantage over web research plus Markdown notes.</p>
+      </div>
+
+    <section id="setup" class="setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Run the MCP server</h2>
+        <p>Run Research Second Brain locally and connect it to an MCP client. Your assistant can find past attempts,
+          inspect papers, and save research records. Successful saves refresh a linked Obsidian reading vault.</p>
+        <a class="text-link" href="https://github.com/Jasonlingg/Research-Second-Brain/blob/main/mcp/README.md">Installation and client configuration</a>
+      </div>
+      <div class="terminal">
+        <p>Run from the repository root</p>
+        <pre><code>python -m pip install -e '.[mcp,vault]'
+python scripts/mcp/research_justification_mcp.py</code></pre>
+        <p>The second command is the stdio server your client launches.</p>
+      </div>
+    </section>
+
+      <div class="note-copy">
+        <h2 id="inspiration">Where I took inspiration from</h2>
+        <ul>
+          <li><a href="https://simonwillison.net/2026/Mar/1/ai-writing/">Simon Willison</a>: if the text has opinions or says “I”, a person should be behind it.</li>
+          <li><a href="https://madewithlove.com/blog/my-blog-posts-are-100-ai-generated/">Brenden Cambier</a>: have the AI question you before it drafts anything.</li>
+          <li><a href="https://gwern.net/style-guide">Gwern</a>: label what AI made, and polish it before publishing.</li>
+          <li><a href="https://maggieappleton.com/epistemic-disclosure">Maggie Appleton</a>: tell readers up front how sure you are and how you got there.</li>
+          <li><a href="https://dev.to/rpalo/does-your-site-need-a-ai-page-2hkp">Ryan Palo</a>: give your site a page that says how you use AI.</li>
+        </ul>
+        <p><strong>Credits</strong> · This page was drafted with AI from my notes on how I want the blog to work.</p>
+      </div>
+    </article>
+    <p class="note-back"><a href="../#research">← All notes and experiments</a></p>
+  </main>
+  <footer><span>Research Second Brain</span><a href="https://github.com/Jasonlingg/Research-Second-Brain">Source and documentation</a></footer>
+</body>
+</html>

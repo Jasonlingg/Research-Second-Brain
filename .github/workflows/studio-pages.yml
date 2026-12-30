@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Newest release supported by the pinned Playwright.
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6

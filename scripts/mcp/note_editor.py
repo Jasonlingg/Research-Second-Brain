@@ -92,6 +92,14 @@ def editor_server(notes, port=0, publisher=None, login=None):
             self.reply(content, mime=mimetypes.guess_type(asset.name)[0])
 
         def do_POST(self):
+            # Read the body before any refusal: closing with unread data can reset the connection.
+            try:
+                size = int(self.headers.get('Content-Length', '0'))
+            except ValueError:
+                return self.reply({}, 400)
+            if not 0 < size <= 512000:
+                return self.reply({}, 413)
+            body = self.rfile.read(size)
             cookies = self.headers.get('Cookie')
             if (self.headers.get('Host') != host or self.headers.get('Origin') != origin
                     or self.headers.get('Content-Type') != 'application/json'):
@@ -104,10 +112,7 @@ def editor_server(notes, port=0, publisher=None, login=None):
             elif not secrets.compare_digest(self.headers.get('Authorization', '').encode(), ('Bearer ' + key).encode()):
                 return self.reply({'error': 'Open the private editor link from your terminal.'}, 403)
             try:
-                size = int(self.headers.get('Content-Length', '0'))
-                if not 0 < size <= 512000:
-                    return self.reply({}, 413)
-                data = json.loads(self.rfile.read(size))
+                data = json.loads(body)
                 if self.path == '/list':
                     scan = notes.scan()
                     return self.reply({'items': [{'id': r['id'], 'title': r['note']['title']}

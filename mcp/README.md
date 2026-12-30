@@ -22,6 +22,40 @@ Core tools need no GPU or model key. New paper searches use the public network;
 optional Nemotron calls require explicit configuration. Training dependencies,
 QASPER corpus downloads and Studio are not required to start this server.
 
+## Connect from Claude on the web
+
+Run the private connector on the Mac that holds your research notes. Use the
+same personal note folder as your local MCP. Generate a dedicated 64-character
+hex key in your password manager and paste it at the hidden terminal prompt.
+
+```bash
+python -m scripts.mcp.claude_notes --notes-vault "/path/to/Research Notes"
+```
+
+For a temporary test, run this in another terminal with Cloudflare's
+`cloudflared` installed. The proxy rewrites the upstream Host for the MCP
+server's loopback host check.
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8944 --http-host-header 127.0.0.1:8944
+```
+
+In [Claude connectors](https://claude.ai/settings/connectors), add a custom
+web connector with the printed HTTPS URL followed by `/mcp`. Choose **API key**
+and **Authorization: Bearer**, then paste the dedicated key. Enable the connector
+in a chat and ask it to save a private reading note. In a fresh chat, search
+for its subject and ask Claude to open the result. The connector searches,
+reads and creates drafts. Publishing uses the existing owner approval flow.
+
+To keep a chat, say “save this chat as a research note”. For a ChatGPT
+conversation, paste the useful part into Claude and ask the same thing. Claude
+follows the [conversation guide](../.agents/skills/research-memory/references/conversations.md):
+your messages can become My take, and unchecked AI claims are listed as unsure.
+
+Keep the Mac awake and both processes running during the test. Stopping the
+tunnel closes the public URL. A new temporary tunnel gets a new hostname.
+To rotate credentials, restart the connector with a new key and update Claude.
+
 ## What it does
 
 - Find previous work in curated history, saved records and explicitly imported notes.

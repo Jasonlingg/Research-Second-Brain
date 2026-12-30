@@ -177,7 +177,7 @@ def build(output: Path, *, snapshot=None) -> None:
         raise ValueError("Output must be a new or empty directory")
     pages = note_pages(snapshot)
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("ridge.svg", "figure.html", "figures.js", "labs.js", "index.html", "styles.css", "app.js", "research.json", "research.js"):
+    for name in ("ridge.svg", "beach.jpg", "favicon.svg", "favicon.ico", "figure.html", "figures.js", "labs.js", "index.html", "styles.css", "app.js", "research.json", "research.js"):
         shutil.copyfile(ROOT / "web" / name, output / name)
     if snapshot is not None:
         (output / "research.json").write_text(json.dumps(snapshot, ensure_ascii=False))

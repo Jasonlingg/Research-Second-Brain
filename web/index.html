@@ -6,6 +6,7 @@
   <meta name="description" content="Research Second Brain connects paper evidence, ML experiments and the decisions between them through a personal research MCP.">
   <title>Research Engineering · Research Second Brain</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="figures.js" defer></script>
   <script src="research.js" defer></script>
 </head>
 <body>
@@ -22,36 +23,36 @@
 
   <main id="main">
     <section class="intro" aria-labelledby="intro-title">
-      <p class="author-line">Jason Ling · Research notebook</p>
+      <p class="author-line">Jason Ling / Research notebook</p>
       <h1 id="intro-title">Research Engineering</h1>
-      <p class="lede"><strong>What is this page?</strong> My research notebook for ML and AI engineering — paper summaries, my take on ideas, and experiment results, with links to the original sources</p>
-      <p><a class="text-link" href="case-study/">Open the saved experiment viewer</a></p>
-      <p class="quiet">Selected notes from my second brain · <a href="#about">About this notebook</a></p>
+      <p class="lede">Personal blog of things I’m looking into!</p>
     </section>
 
-    <section id="qwen-study" class="features" aria-labelledby="qwen-study-title">
-      <h2 id="qwen-study-title">Qwen training and evaluation</h2>
-      <p>Inspect the saved SFT, exploratory RL and QASPER evaluation. Those experiments informed the project;
-        they do not establish the quality of this memory workflow.</p>
-      <a class="text-link" href="case-study/">Open the saved experiment viewer</a>
+    <section id="qwen-study" aria-labelledby="qwen-study-title">
+      <div>
+        <p class="eyebrow">QASPER Agent Bench / Qwen3-8B</p>
+        <h2 id="qwen-study-title">Can 106 training actions make a paper agent more reliable?</h2>
+        <p>After supervised fine-tuning, Qwen completed 39 of 40 runs without recorded errors, up from 18. Supported answers stayed at 3 of 20.</p>
+        <a class="action" href="case-study/">Explore the experiment ↗</a>
+      </div>
+      <div class="comparison">
+        <div class="metrics" role="group" aria-label="Compare Qwen results">
+          <button type="button" aria-pressed="true">Error-free runs</button>
+          <button type="button" aria-pressed="false">Supported answers</button>
+        </div>
+        <div id="plot" aria-live="polite"></div>
+      </div>
     </section>
 
     <section id="research" class="research" aria-labelledby="research-title">
       <div class="section-heading">
-        <h2 id="research-title">Latest notes</h2>
+        <h2 id="research-title">Research library</h2>
         <span id="research-date" class="status"></span>
       </div>
-      <p>A reading log and experiment journal, with sources and open questions</p>
       <div class="research-controls">
-        <label for="research-query">Search notes and experiments
-          <input id="research-query" type="search" placeholder="Try PyTorch, agents or Qwen" disabled>
-        </label>
-        <label for="research-kind">Show
-          <select id="research-kind" disabled><option value="all">All entries</option><option value="Exploring">Reading notes</option><option value="Experiment">Experiments</option></select>
-        </label>
-      </div>
-      <div class="feed-toolbar">
-        <p id="research-count" class="quiet" role="status" aria-live="polite">Loading public research</p>
+        <input id="research-query" aria-label="Search notes and experiments" type="search" placeholder="Search papers, ideas and experiments" disabled>
+        <select id="research-kind" aria-label="Filter by type" disabled><option value="all">All entries</option><option value="Exploring">Reading notes</option><option value="Experiment">Experiments</option></select>
+        <span id="research-count" class="quiet" role="status"></span>
       </div>
       <div id="research-entries" class="dispatches" aria-label="Research posts"></div>
       <p id="research-scope" class="quiet">Published summaries only — no live access to my private MCP store or Obsidian vault</p>

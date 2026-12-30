@@ -8,19 +8,19 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #fff; --surface: #fff; --raised: #f5f6f8;
-      --hover: #f2f5f9; --selected: #eaf0f8; --border: #dce0e6;
-      --text: #20242b; --muted: #555d69; --subtle: #5d6570;
+      --bg: #f8f8ee; --surface: #fffef7; --raised: #e8f1df;
+      --hover: #eef6e5; --selected: #d8ecd0; --border: #c3d3bf;
+      --text: #172f2b; --muted: #425c53; --subtle: #51685f;
       --pass: #25633c; --pass-bg: #eef5ef;
       --partial: #815416; --partial-bg: #fbf5e9;
-      --fail: #a13237; --fail-bg: #fbedee; --accent: #244f8a;
+      --fail: #a13237; --fail-bg: #fbedee; --accent: #145541;
       --mono: "SFMono-Regular", Menlo, Consolas, monospace;
       font: 14px/1.6 "Avenir Next", "Segoe UI", sans-serif;
       color: var(--text); background: var(--bg); font-synthesis: none;
       font-variant-numeric: tabular-nums;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; }
+    body { margin: 0; background: radial-gradient(#34654d20 1px, transparent 1px) 0 0 / 16px 16px; }
     [hidden] { display: none !important; }
     a { color: var(--accent); text-underline-offset: 3px; }
     button, input, textarea, select { font: inherit; color: inherit; }
@@ -31,7 +31,7 @@
     h1, h2, h3, h4 { text-wrap: balance; }
     p { text-wrap: pretty; }
     .shell { width: calc(100% - 64px); max-width: 1240px; margin: auto; }
-    .top { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    .top { border-bottom: 2px solid #204d40; padding: 8px 0; }
     .topbar { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { color: var(--text); text-decoration: none; }
     .brand-name { font-size: 18px; font-weight: 650; }
@@ -57,7 +57,7 @@
     table { border-collapse: collapse; text-align: left; }
     .run-table, .question-table, .token-table, .retrieval-table { width: 100%; }
     .run-table th, .run-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .run-table th { background: var(--raised); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .run-table th { background: #143c33; color: #f5faee; font: 600 13px var(--mono); white-space: nowrap; }
     .run-table th:first-child { width: 30%; }
     .run-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
     .run-table tr:hover, .question-table tr:hover { background: var(--hover); }
@@ -178,6 +178,31 @@
     .blind-rubric { grid-template-columns: repeat(3,1fr); }
     .blind-rubric strong { display: block; }
     .footer { padding: 20px 0 28px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 13px; }
+    .brand, .topnav, .section-head h1, .section-head h2, .run-select, .run-table td:not(:first-child) { font-family: var(--mono); }
+    .brand { display: flex; align-items: center; gap: 12px; letter-spacing: -.04em; }
+    .brand::before {
+      content: ""; width: 26px; height: 26px; background: #185343;
+      clip-path: polygon(0 100%,0 60%,23% 60%,23% 100%,38% 100%,38% 30%,61% 30%,61% 100%,77% 100%,77% 0,100% 0,100% 100%);
+    }
+    .brand-name small { font-family: "Avenir Next", "Segoe UI", sans-serif; letter-spacing: normal; }
+    .topnav { font-size: 13px; }
+    .section-head h1 { letter-spacing: -.055em; text-shadow: 2px 2px #b6d8ab; }
+    .card, .review-button, .step-button, .filter-button { border-radius: 0; }
+    .review-button, .step-button { border-color: var(--accent); box-shadow: 2px 2px #abc89a; }
+    .run-table-scroll { background: var(--surface); border: 2px solid #143c33; box-shadow: 4px 4px #abc89a; }
+    .run-table td:not(:first-child) { font-size: 14px; }
+    .run-table tbody tr:nth-child(even):not(:hover) { background: #f3f7ec; }
+    .run-table td:last-child { font-family: inherit; }
+    @media (min-width: 960px) {
+      html:has(meta[name="envoybench-snapshot"]) .archive-note {
+        max-width: none; padding-right: 35%; min-height: 78px; position: relative;
+      }
+      html:has(meta[name="envoybench-snapshot"]) .archive-note::after {
+        content: ""; position: absolute; right: 0; bottom: -22px; width: 33%; height: 103px;
+        background: url("../ridge.svg") 86% bottom / auto 100% no-repeat;
+        mask-image: linear-gradient(to right, transparent, black 20%);
+      }
+    }
     @media (max-width: 800px) {
       .shell { width: calc(100% - 40px); }
       .topbar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 0; }
@@ -189,7 +214,7 @@
       #archive > .section-head > div { flex-basis: 100%; }
       .run-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
       .run-table, .run-table tbody { display: block; }
-      .run-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; border-bottom: 1px solid var(--border); padding: 16px 0; }
+      .run-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; border-bottom: 1px solid var(--border); padding: 16px; }
       .run-table td { display: block; padding: 0; border: 0; }
       .run-table td:first-child, .run-table td:last-child { grid-column: 1 / -1; }
       .run-table td:not(:first-child)::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }

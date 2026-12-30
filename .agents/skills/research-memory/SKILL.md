@@ -33,27 +33,21 @@ in YAML metadata (`origin_record_id`, `capture_basis` for vault notes), not the
 article body. Keep the substantive uncertainty and source limitations visible.
 Do not invent the user's personal motivation; label your applicability analysis.
 
-Include at least one compact ASCII diagram in every new research note, and
-when substantively revising an existing note. Put it in the note's `detail`
-Markdown inside a fenced `text` block, so it appears in the full article and the
-shared card preview. The Latest notes grid uses the first such block as its cover.
+For new or substantively revised notes, read [the visualization guide](references/visuals.md), include a visual and run its browser checks when available. Put it in the
+Markdown body (`detail`). The library card previews the first fenced
+`mermaid`, `svg` or `vega-lite` block. Use Mermaid for workflows, architecture
+and argument maps. Use short labels and a top-down layout for narrow screens.
+Use Vega-Lite with inline data.values for measured comparisons, including
+units and denominators. Use fenced `math` for additional KaTeX equations.
 
-Choose a diagram that fits the content: a workflow, architecture, comparison,
-argument map or research question with its evidence and open check. For prose-only
-ideas, illustrate the argument rather than inventing system components or causal
-links. Keep the first diagram small enough to read on a card, ideally under
-40 columns and 12 lines. Before saving, check that the diagram is present,
-consistent with the source and labeled as an assistant-authored illustration.
-The fallback text cover remains for older notes; it is not a substitute for a
-diagram in newly captured notes.
+Use the guide’s editable `lab` templates when interaction helps. Adapt them to
+the source, including controls, examples and explanatory text. Never force an
+example’s assumptions onto a different system. Preserve a static alternative.
 
-When comparing architectures or patterns, use headings, concise explanations and
-illustrative ASCII diagrams in fenced `text` blocks. Keep labels and arrows
-accurate, preserve decision points and do not imply measured performance. Label
-diagrams as assistant-authored illustrations when reconstructed from a source.
-Notes render as ordinary articles without carousels or swipe controls; keep the
-underlying Markdown readable in Obsidian.
-
+Use diagrams as code instead of ASCII sketches. Check labels and connections
+against the source, distinguish proposed designs from measured results and
+identify reconstructed diagrams as assistant illustrations. For prose, map
+the main question to the evidence and open checks without inventing causality.
 
 Label assistant-authored interpretations as unreviewed. Exact quotes and hashes
 establish provenance, not semantic support. A research note is not a measured

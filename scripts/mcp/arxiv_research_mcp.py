@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 
 from src.mcp.arxiv_library import ArxivLibrary  # noqa: E402
 from src.mcp.evidence_search import find_evidence as search_evidence  # noqa: E402
+from src.mcp.arxiv_ids import arxiv_id_from_link  # noqa: E402
 from src.mcp.net import SourceUnavailable  # noqa: E402
 from src.mcp.paper_discovery import PaperDiscovery  # noqa: E402
 from src.workers.arxiv_mcp_config import (  # noqa: E402
@@ -94,9 +95,9 @@ def create_server(library, discovery, *, investigator=None, reasoner=None,
     @server.tool(annotations=REMOTE)
     @_input_errors
     def open_paper(arxiv_id: str) -> dict[str, Any]:
-        """Fetch and pin one arXiv paper; returns coverage and a section outline."""
+        """Fetch and pin one arXiv paper by ID or arxiv.org link; returns coverage and an outline."""
         try:
-            return {"status": "ok", **library.open(arxiv_id), "coverage_note": COVERAGE_NOTE,
+            return {"status": "ok", **library.open(arxiv_id_from_link(arxiv_id)), "coverage_note": COVERAGE_NOTE,
                     "warning": WARNING}
         except SourceUnavailable as exc:
             return _unavailable(exc)

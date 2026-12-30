@@ -12,6 +12,48 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def note_figure(language, lines):
+    """Render a compact flow or count comparison, preserving unknown blocks as text."""
+    if language == 'lab':
+        raw = '\n'.join(lines)
+        return f'<div class="lab" data-lab="{escape(raw)}">Enable JavaScript for this figure.</div>'
+    if language == 'system':
+        raw = '\n'.join(lines)
+        spec = json.loads(raw)
+        routes = spec.get('routes') if isinstance(spec, dict) else None
+        if not isinstance(routes, list) or not 2 <= len(routes) <= 6:
+            raise ValueError("Expected two to six system routes")
+        for route in routes:
+            if not isinstance(route, dict) or not all(
+                isinstance(route.get(k), str) and route[k].strip() and len(route[k]) <= limit
+                for k, limit in [('choice', 32), ('input', 48), ('action', 48),
+                                 ('output', 48), ('why', 350)]
+            ) or type(route.get('loop', False)) is not bool:
+                raise ValueError("Invalid system route")
+        return f'<div class="system-view" data-system="{escape(raw)}"></div>'
+    if language in {'math', 'katex', 'mermaid', 'vega-lite', 'svg'}:
+        source = escape('\n'.join(lines))
+        return f'<pre class="note-code" data-figure="{language}"><code>{source}</code></pre>'
+    if language == 'flow' and 2 <= len(lines) <= 12 and all(line.strip() for line in lines):
+        steps = ''.join('<li><span>' + escape(line) + '</span></li>' for line in lines)
+        return '<ol class="note-flow">' + steps + '</ol>'
+    if language == 'bars' and 1 <= len(lines) <= 12:
+        rows = []
+        for line in lines:
+            match = re.fullmatch(r'(.+?)\s*\|\s*([0-9]{1,9})/([0-9]{1,9})', line)
+            if not match:
+                break
+            label, value, total = match.groups()
+            if not 0 <= int(value) <= int(total) or not int(total):
+                break
+            width = 100 * int(value) / int(total)
+            rows.append(f'<div class="score"><span>{escape(label)}</span><strong>{value}/{total}</strong></div>'
+                        f'<div class="meter"><span style="width:{width:.3f}%"></span></div>')
+        else:
+            return '<div class="note-bars">' + ''.join(rows) + '</div>'
+    return '<pre class="note-code"><code>' + escape('\n'.join(lines)) + '</code></pre>'
+
+
 def note_markdown(text):
     """Render the note format: paragraphs, headings, bullets, bold and inline code.
 
@@ -38,9 +80,10 @@ def note_markdown(text):
         if line.startswith('```'):
             flush()
             if code is None:
+                language = line[3:].strip()
                 code = []
             else:
-                blocks.append('<pre class="ascii-diagram"><code>' + escape('\n'.join(code)) + '</code></pre>')
+                blocks.append(note_figure(language, code))
                 code = None
             continue
         if code is not None:
@@ -62,7 +105,7 @@ def note_markdown(text):
                 flush()
             paragraph.append(line.strip())
     if code is not None:
-        blocks.append('<pre class="ascii-diagram"><code>' + escape('\n'.join(code)) + '</code></pre>')
+        blocks.append('<pre class="note-code"><code>' + escape('\n'.join(code)) + '</code></pre>')
     flush()
     html = '\n'.join(blocks)
     return html
@@ -91,6 +134,7 @@ def note_pages(snapshot=None) -> dict[str, str]:
         snapshot = json.loads((ROOT / "web/research.json").read_text())
     template = Template((ROOT / "web/note.html").read_text())
     pages = {}
+    public_by_id = {r["id"]: r for r in snapshot["entries"] if isinstance(r["id"], str)}
     for entry in snapshot["entries"]:
         identity = entry["id"]
         if not isinstance(identity, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", identity):
@@ -103,7 +147,6 @@ def note_pages(snapshot=None) -> dict[str, str]:
         fields["kind"] = "Experiment journal" if entry["kind"] == "Experiment" else "Reading notes"
         fields['my_take'] = ('<section class="personal-take"><h2>My take</h2>'
                              + note_markdown(entry['my_take']) + '</section>') if entry.get('my_take') else ''
-        public_by_id = {r['id']: r for r in snapshot['entries']}
         related = [public_by_id[i] for i in entry.get('related_notes', []) if i in public_by_id and i != identity]
         fields['related'] = ('<section class="related-posts"><h2>Related reading</h2><ul>'
                              + ''.join('<li><a href="../' + escape(r['id'], quote=True) + '/">'
@@ -133,7 +176,7 @@ def build(output: Path, *, snapshot=None) -> None:
         raise ValueError("Output must be a new or empty directory")
     pages = note_pages(snapshot)
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "styles.css", "app.js", "research.json", "research.js"):
+    for name in ("ridge.svg", "figure.html", "figures.js", "labs.js", "index.html", "styles.css", "app.js", "research.json", "research.js"):
         shutil.copyfile(ROOT / "web" / name, output / name)
     if snapshot is not None:
         (output / "research.json").write_text(json.dumps(snapshot, ensure_ascii=False))

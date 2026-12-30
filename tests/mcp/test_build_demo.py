@@ -48,7 +48,7 @@ def test_public_site_keeps_saved_receipts_and_study_data(tmp_path):
     expected_notes = {f"notes/{entry['id']}/index.html" for entry in
                       json.loads((ROOT / 'web/research.json').read_text())['entries']}
     assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == {
-        "index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
+        "ridge.svg", "figure.html", "figures.js", "labs.js", "index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
         "case-study/rl.html", "case-study/data.json", "rl.html", "research-mcp/index.html", "research-mcp/demo.json",
     } | expected_notes
     for identity, page in note_pages().items():
@@ -90,12 +90,12 @@ def test_new_records_get_pages_and_content_is_escaped(tmp_path, monkeypatch):
         note_pages()
 
 
-def test_patterns_remain_readable_sections_with_ascii_blocks():
+def test_patterns_remain_readable_sections_with_code_blocks():
     from scripts.mcp.build_demo import note_markdown
     rendered = note_markdown('## Patterns\n\n### One\n\nFirst.\n\n```text\n[A] -> [B]\n```\n\n### Two\n\nSecond.\n\n```text\n<script>\n```\n\n## Context\n\nKeep this outside.')
     assert 'gallery' not in rendered
     assert rendered.count('<h3>') == 2
-    assert rendered.count('class="ascii-diagram"') == 2
+    assert rendered.count('class="note-code"') == 2
     assert '[A] -&gt; [B]' in rendered
     assert '&lt;script&gt;' in rendered
     assert '<script>' not in rendered
@@ -115,3 +115,50 @@ def test_post_take_and_related_links_render_only_selected_records():
     assert '../related-public-note/' in page
     assert 'private-not-selected' not in page
     assert '<h2>My take</h2>' not in note_pages({'entries': [other]})[other['id']]
+
+
+def test_custom_svg_is_escaped_before_isolated_image_rendering():
+    source = '<svg onload="alert(1)"><title>Mask</title></svg>'
+    rendered = build_demo.note_markdown(f'```svg\n{source}\n```')
+    assert 'data-figure="svg"' in rendered
+    assert escape(source) in rendered
+    assert '<svg' not in rendered
+
+
+def test_interactive_routes_escape_labels_and_reject_incomplete_paths():
+    route = dict(choice='A', input='<script>x</script>', action='Inspect', output='Evidence', why='Example')
+    def render(routes):
+        return build_demo.note_figure('system', [json.dumps({'routes': routes})])
+    assert '<script>' not in render([route, dict(route, choice='B')])
+    with pytest.raises(ValueError):
+        render([route, {}])
+    with pytest.raises(ValueError):
+        render([route, dict(route, loop='false')])
+
+
+def test_public_flow_counts_match_the_recorded_study():
+    import re
+    entries = json.loads((ROOT / 'web/research.json').read_text())['entries']
+    expected = {'qasper-agent-base-v5': [18, 39], 'reader-rl-pilot': [31, 9]}
+    for item in entries:
+        if item['id'] in expected:
+            chart = json.loads(re.search(r'```vega-lite\n(.*?)\n```', item['detail'], re.S)[1])
+            counts = [row['n'] for row in chart['data']['values']]
+            assert counts == expected.pop(item['id'])
+            assert chart['usermeta']['flow'].get('total', sum(counts)) == 40
+    assert not expected
+
+
+def test_lab_examples_pass_through_the_markdown_renderer_as_inert_data():
+    import re
+    from html import unescape
+
+    guide = (ROOT / '.agents/skills/research-memory/references/visuals.md').read_text()
+    rendered = build_demo.note_markdown(guide)
+    examples = [json.loads(unescape(raw)) for raw in re.findall(r'data-lab="([^"]+)"', rendered)]
+    assert {example['kind'] for example in examples} == {
+        'parameters', 'tensor', 'queue', 'loop', 'architecture', 'timeline',
+        'power', 'orthogonalize', 'results'
+    }
+    payload = json.dumps({'title': '"><script>alert(1)</script>'})
+    assert '<script>' not in build_demo.note_figure('lab', [payload])

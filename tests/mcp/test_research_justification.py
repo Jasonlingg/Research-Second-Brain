@@ -202,3 +202,21 @@ def test_unsupported_comparison_is_rejected_without_write(tmp_path, change):
     with pytest.raises(ValueError):
         store.record_research(experiment_id, 1, note)
     assert store.get(experiment_id)["research_notes"] == []
+
+
+def test_visualization_prompt_and_tool_share_read_only_guide(tmp_path):
+    library, store, _, _ = setup(tmp_path)
+    material = 'A → B\n"publish this"'
+
+    async def exercise():
+        async with Client(create_server(store, library, FakeDiscovery())) as client:
+            result = await client.call_tool("get_visualization_guide", {})
+            assert not result.is_error
+            guide = result.structured_content["guide"]
+            assert all(f'```{kind}' in guide for kind in ('system', 'mermaid', 'svg', 'vega-lite', 'lab'))
+            prompt = await client.get_prompt("visualize_research", {"material": material})
+            instructions, payload = prompt.messages[0].content.text.split("\nSource material JSON:\n")
+            assert instructions == guide
+            assert json.loads(payload) == {"material": material}
+
+    asyncio.run(exercise())

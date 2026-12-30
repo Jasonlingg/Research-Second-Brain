@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data:">
+<title>Research figure</title>
+<style>
+body { margin: 0; color: #182822; font: 16px sans-serif; }
+main { padding: 8px 0; text-align: center; overflow: auto; }
+img { display: block; margin: auto; } svg, img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main></main>
+<script>
+"use strict";
+const output = document.querySelector("main");
+const cdn = "https://cdn.jsdelivr.net/npm/";
+function load(path, css = false) {
+  return new Promise((resolve, reject) => {
+    const asset = document.createElement(css ? "link" : "script");
+    asset.onload = resolve;
+    asset.onerror = reject;
+    if (css) {
+      asset.rel = "stylesheet";
+      asset.href = cdn + path;
+    } else {
+      asset.src = cdn + path;
+    }
+    document.head.append(asset);
+  });
+}
+
+async function render({kind, text}) {
+  if (kind === "svg") {
+    // Image mode disables scripts and external references in note-supplied SVG.
+    const image = new Image();
+    const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+    const label = root.querySelector("title")?.textContent.trim();
+    if (root.localName !== "svg" || !root.hasAttribute("viewBox") || !label) {
+      throw Error("SVG requires a viewBox and title");
+    }
+    image.alt = label;
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text);
+    await image.decode();
+    output.append(image);
+  } else if (kind === "mermaid") {
+    await load("mermaid@11.12.2/dist/mermaid.min.js");
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: { fontFamily: "monospace", primaryColor: "#dcefd7", primaryTextColor: "#143e34", primaryBorderColor: "#618d7d", lineColor: "#426c60", fontSize: "16px" }, flowchart: {rankSpacing: 30, padding: 10}, suppressErrorRendering: true });
+    const {svg} = await mermaid.render("diagram", text);
+    output.innerHTML = svg;
+  } else if (kind === "vega-lite") {
+    const spec = JSON.parse(text);
+    if (!Array.isArray(spec.data?.values)) throw Error("Inline data required");
+    await load("vega@6.2.0/build/vega.min.js");
+    await load("vega-lite@6.4.1/build/vega-lite.min.js");
+    if (spec.encoding && !spec.width) {
+      spec.width = "container";
+      spec.autosize = {type: "fit-x", contains: "padding"};
+    }
+    spec.background ??= "transparent";
+    spec.config = {
+      font: "monospace",
+      mark: {color: "#185343"},
+      range: {category: ["#185343", "#80b492", "#aa552c", "#345587"]},
+      view: {stroke: null},
+      axis: {labelFontSize: 13, titleFontSize: 14, titlePadding: 12, gridColor: "#d7e1dc"},
+      ...spec.config
+    };
+    const runtime = vega.parse(vegaLite.compile(spec).spec);
+    const view = new vega.View(runtime, {renderer: "svg", container: output});
+    await view.runAsync();
+    window.addEventListener("resize", () => view.resize().runAsync());
+  } else if (kind === "math" || kind === "katex") {
+    await Promise.all([load("katex@0.16.22/dist/katex.min.js"), load("katex@0.16.22/dist/katex.min.css", true)]);
+    katex.render(text, output, {displayMode: true, trust: false});
+  } else return;
+  new ResizeObserver(() => parent.postMessage({height: output.offsetHeight}, "*")).observe(output);
+}
+window.addEventListener("message", event => {
+  if (event.source === parent) render(event.data).catch(() => {
+    output.textContent = "Figure unavailable";
+    parent.postMessage({height: output.offsetHeight}, "*");
+  });
+}, {once: true});
+</script>
+</body>
+</html>

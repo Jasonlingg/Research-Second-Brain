@@ -39,7 +39,7 @@ find relevant passages and save a source-linked research note.
 | --- | --- |
 | `search_papers` | Discover papers by query, with optional date filters. |
 | `get_citations` | Find references or citing papers when available. |
-| `open_paper` | Fetch and cache version-pinned paper text. |
+| `open_paper` | Fetch and cache version-pinned paper text from an arXiv ID or link. |
 | `find_evidence` | Search passages in papers already opened. |
 | `get_passage` | Read surrounding text with exact offsets. |
 
@@ -100,6 +100,67 @@ For layout changes, the shared pieces are `postCard()` and `postPreview()` in
 The Markdown renderer and page generator live in
 [`scripts/mcp/build_demo.py`](../scripts/mcp/build_demo.py). No frontend framework
 or JavaScript build tool is required.
+
+### Illustrate a research note
+
+Use the MCP prompt `visualize_research` with a paper excerpt or experiment results
+in `material`. In a tools-only client, ask “Call `get_visualization_guide` and
+illustrate how these agents pass evidence between them.” Both use the same
+Pixel Notebook templates as the local research-memory skill. The connected
+assistant drafts the figure. Neither operation runs a model on the server,
+reads your vault, saves a note or publishes anything.
+
+To keep the draft, ask the assistant to save the Markdown in the note’s
+`detail` field through `save_vault_note` with a configured notes vault.
+Interactive controls appear in the notebook website. Keep a static diagram
+beside the interactive block for Markdown readers.
+
+### Add a flow or chart to a post
+
+The library card shows the first fenced Mermaid, Vega-Lite or `svg` figure. SVGs require a `viewBox`, a descriptive `<title>` and inline shapes. They render as static images. See the [visual templates and browser checks](../.agents/skills/research-memory/references/visuals.md). In the Markdown body,
+use `flow` for a sequence (one step per line) or `bars` for measured counts
+(one label and fraction per line). For example:
+
+```flow
+Collect trajectories
+Replay actions
+Review evidence
+```
+
+```bars
+Base Qwen | 18/40
+Fine-tuned v5 | 39/40
+```
+
+The site renders up to 12 steps or bars per block. Other formats stay visible
+as plain text. Use `related_notes` for links to other vault posts.
+
+For more complex figures, use these fenced blocks in the article body:
+
+```math
+L = -\sum_i y_i \log p_i
+```
+
+```mermaid
+flowchart LR
+  Collect --> Train --> Evaluate
+```
+
+```vega-lite
+{
+  "data": {"values": [{"step": 1, "loss": 2}, {"step": 2, "loss": 1}]},
+  "mark": "line",
+  "encoding": {
+    "x": {"field": "step", "type": "quantitative"},
+    "y": {"field": "loss", "type": "quantitative"}
+  }
+}
+```
+
+These examples use illustrative data. Include measured values and units in
+experiment posts. Each figure loads its renderer from jsDelivr in a sandboxed
+frame, including in local previews. Use inline chart data. If the library is
+unavailable or the syntax fails, readers can still see the original block.
 
 ## Obsidian
 

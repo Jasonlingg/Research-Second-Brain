@@ -125,6 +125,14 @@ def study_html() -> str:
     marker = "</head>"
     if template.count(marker) != 1:
         raise ValueError("Studio template must have one head element")
+    archive = '<section class="section" id="archive"'
+    heading = '<h1 id="archive-heading">QASPER agent results</h1>'
+    if template.count(archive) != 1 or template.count(heading) != 1:
+        raise ValueError("Studio template must have one results section")
+    # The public page explains the study first; the local Studio stays a plain tool.
+    story = (ROOT / "web/qasper-story.html").read_text()
+    template = template.replace(heading, heading.replace("h1", "h2"), 1)
+    template = template.replace(archive, story + archive, 1)
     return template.replace(marker,
         '<meta name="envoybench-snapshot" content="data.json">\n' + marker, 1)
 

@@ -43,9 +43,33 @@
         <p>My answers are the part a paper summary can’t give you. If I have a view on something, it goes under <strong>My take</strong>. The AI doesn’t get to make one up for me, so if that section is missing, I haven’t written one.</p>
         <p>The earlier posts came before this process. I chose the topics and sources, and AI wrote most of the explanations.</p>
 
+        <h2 id="story">How I tell the story</h2>
+        <p>A list of results isn’t a story. I want each post to follow what I was trying to figure out, and how one thing led to the next:</p>
+        <ol class="note-flow">
+          <li><span>What I wanted to know</span></li>
+          <li><span>What I tried</span></li>
+          <li><span>What went wrong</span></li>
+          <li><span>What I changed because of it</span></li>
+          <li><span>What I know now</span></li>
+        </ol>
+        <p>The test is whether I can join the steps with “but” or “so”. If all I can say is “and then”, I’m just listing things. For example:</p>
+        <ul>
+          <li><strong>A list:</strong> I trained Qwen, and then I tested it, and then I tried GRPO.</li>
+          <li><strong>A story:</strong> I trained Qwen and the score went up, <strong>but</strong> the gain was all refusals, <strong>so</strong> I tried rewarding good answers.</li>
+        </ul>
+        <p>A few other rules:</p>
+        <ul>
+          <li>Start with the question, not the method.</li>
+          <li>Keep the parts that didn’t work. They explain what I did next.</li>
+          <li>Put a number next to a claim, and say what it doesn’t show.</li>
+          <li>Don’t make it neater than it was. If I’m guessing at a cause, I say so.</li>
+          <li>End with what I still don’t know.</li>
+        </ul>
+        <p>The <a href="../case-study/">QASPER story</a> is written this way.</p>
+
         <h2 id="mcp">How the MCP works</h2>
         <p>MCP is a standard way to give an AI assistant tools. Mine runs on my computer and lets the assistant search arXiv, read papers and work with my notes. Pick a path:</p>
-        <div class="system-view" data-system="{&quot;routes&quot;: [{&quot;choice&quot;: &quot;Save a paper&quot;, &quot;input&quot;: &quot;I paste a link&quot;, &quot;action&quot;: &quot;Assistant reads it through the MCP&quot;, &quot;output&quot;: &quot;Private note in Obsidian&quot;, &quot;why&quot;: &quot;The note keeps the source link and paper version, so I can go back to the exact passage.&quot;}, {&quot;choice&quot;: &quot;Use it later&quot;, &quot;input&quot;: &quot;I ask about an experiment&quot;, &quot;action&quot;: &quot;Assistant searches my notes&quot;, &quot;output&quot;: &quot;Old notes with their sources&quot;, &quot;why&quot;: &quot;Search matches words for now, so it can miss a note that uses different wording.&quot;}, {&quot;choice&quot;: &quot;Publish&quot;, &quot;input&quot;: &quot;I approve one exact note&quot;, &quot;action&quot;: &quot;The MCP pushes that version&quot;, &quot;output&quot;: &quot;The website rebuilds&quot;, &quot;why&quot;: &quot;Saving never publishes. If I edit the note afterwards, the edit stays private until I approve it again.&quot;}]}"></div>
+        <div class="system-view" data-system="{&quot;routes&quot;: [{&quot;choice&quot;: &quot;Save a paper&quot;, &quot;input&quot;: &quot;I paste a link&quot;, &quot;action&quot;: &quot;Assistant reads it through the MCP&quot;, &quot;output&quot;: &quot;Private note in Obsidian&quot;, &quot;why&quot;: &quot;The note keeps the source link and paper version, so I can go back to the exact passage.&quot;}, {&quot;choice&quot;: &quot;Use it later&quot;, &quot;input&quot;: &quot;I ask about an experiment&quot;, &quot;action&quot;: &quot;Assistant searches my notes&quot;, &quot;output&quot;: &quot;Old notes with their sources&quot;, &quot;why&quot;: &quot;Search matches words, so it can still miss a note that uses completely different wording.&quot;}, {&quot;choice&quot;: &quot;Publish&quot;, &quot;input&quot;: &quot;I approve one exact note&quot;, &quot;action&quot;: &quot;The MCP pushes that version&quot;, &quot;output&quot;: &quot;The website rebuilds&quot;, &quot;why&quot;: &quot;Saving never publishes. If I edit the note afterwards, the edit stays private until I approve it again.&quot;}]}"></div>
         <noscript><p>I share a link, the assistant reads it through the MCP, and a private note is saved to Obsidian. Nothing is published until I approve that exact version.</p></noscript>
         <ul>
           <li><strong>Papers:</strong> find them on arXiv, follow citations and open exact passages.</li>
@@ -78,6 +102,7 @@ python scripts/mcp/research_justification_mcp.py</code></pre>
         <ul>
           <li><a href="https://simonwillison.net/2026/Mar/1/ai-writing/">Simon Willison</a>: if the text has opinions or says “I”, a person should be behind it.</li>
           <li><a href="https://madewithlove.com/blog/my-blog-posts-are-100-ai-generated/">Brenden Cambier</a>: have the AI question you before it drafts anything.</li>
+          <li><a href="https://perell.com/note/but-therefore-rule/">Trey Parker and Matt Stone</a>, the creators of South Park: connect each step with “but” or “therefore”, not “and then”.</li>
           <li><a href="https://gwern.net/style-guide">Gwern</a>: label what AI made, and polish it before publishing.</li>
           <li><a href="https://maggieappleton.com/epistemic-disclosure">Maggie Appleton</a>: tell readers up front how sure you are and how you got there.</li>
           <li><a href="https://dev.to/rpalo/does-your-site-need-a-ai-page-2hkp">Ryan Palo</a>: give your site a page that says how you use AI.</li>

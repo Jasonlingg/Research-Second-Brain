@@ -47,6 +47,7 @@ def test_public_site_keeps_saved_receipts_and_study_data(tmp_path):
     assert marker not in rendered
     assert '<meta name="envoybench-snapshot" content="data.json">' in rendered
     assert len(rendered.encode()) < 200_000
+    assert rendered.count('<h1') == 1 and rendered.index('id="story-title"') < rendered.index('id="archive"')
     assert rendered == study_html()
     assert (output / "case-study/rl.html").read_bytes() == (output / "rl.html").read_bytes()
     expected_notes = {f"notes/{entry['id']}/index.html" for entry in

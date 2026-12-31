@@ -67,11 +67,14 @@ without running it. This visualization request alone authorizes no save or publi
 
         @server.tool(annotations=LOCAL)
         @_errors
-        def find_vault_notes(query: str = "") -> dict[str, Any]:
-            """Search current Markdown notes, including direct edits in the personal vault."""
-            result = notes.scan(query)
+        def find_vault_notes(query: str = "", tag: str | None = None, source: str | None = None,
+                             since: str | None = None, until: str | None = None) -> dict[str, Any]:
+            """Search current Markdown notes, best match first, including direct edits in the vault.
+            Optional filters: tag, source text or link, and since/until dates as YYYY-MM-DD."""
+            result = notes.search(query, tag, source, since, until)
             return {"matches": [{"id": r["id"], "sha256": r["sha256"],
                                  "title": r["note"]["title"], "summary": r["note"]["summary"],
+                                 "snippet": r["snippet"], "tags": r["note"]["tags"],
                                  "shared_at": r["note"]["shared_at"]}
                                 for r in result["matches"][:20]],
                     "truncated": len(result["matches"]) > 20,

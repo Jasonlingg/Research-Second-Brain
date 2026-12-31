@@ -23,11 +23,12 @@ If the user's view is missing or unclear, ask one or two short questions tied to
 
 - `title`: the specific question or finding, in plain words.
 - `summary`: one or two sentences.
-- `detail`: use these headings when they apply: "What I was trying to figure out", "What the source says", "Where the conversation landed", "Still unsure". Outside `my_take`, never write opinions as "I" or "we" for the user. Keep the first heading as the user's question.
+- `detail`: tell what led to what. Join steps with "but" or "so", using the order in the chat, and never invent a cause. Use these headings when they apply: "What I was trying to figure out", "What I tried", "What went wrong and what changed", "What the source says", "Where the conversation landed", "Still unsure". Outside `my_take`, never write opinions as "I" or "we" for the user. Keep the first heading as the user's question.
 - Add one figure when it explains something, as a fenced `mermaid` block with short labels.
+- `tags`: two to four short topics, such as `grpo` or `optimizers`. Reuse tags from existing notes when they fit.
 - `next_check`: one concrete thing to read or try.
 - `status`: "Conversation note · unreviewed".
 - `capture_basis`: which app the chat came from, whether it was this chat or pasted text, and which sources were opened.
 - `shared_at`: the date of the chat when known, otherwise null.
 
-Leave out passwords, keys, contact details and personal topics unrelated to the research. Search for an existing note on the subject first and mention it if there is one. Save as a private draft, then tell the user the title and what is still unchecked. Saving never publishes.
+Leave out passwords, keys, contact details and personal topics unrelated to the research. Search for an existing note on the subject first and mention it if there is one. If saving reports an existing note, ask whether to update it or keep both. When updating, merge: keep what is already there unless the user asks to replace it. Save as a private draft, then tell the user the title and what is still unchecked. Saving never publishes.

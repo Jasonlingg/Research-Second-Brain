@@ -29,6 +29,24 @@ def test_markdown_is_authoritative_and_updates_preserve_shared_date(tmp_path):
     assert updated['created_at'] == saved['created_at']
 
 
+def test_search_ranks_partial_matches_and_filters(tmp_path):
+    notes = VaultNotes(tmp_path)
+    base = dict(summary='s', source_label='Paper')
+    muon = notes.save(dict(base, title='Muon optimizer', detail='x ' * 200 + 'matrix orthogonalization', tags=['optimizers'],
+                           shared_at='2026-11-01'))
+    grpo = notes.save(dict(base, title='GRPO ties', detail='Mentions the Muon optimizer once.', shared_at='2026-12-01'))
+    def ids(*args, **kw):
+        return [r['id'] for r in notes.search(*args, **kw)['matches']]
+    assert ids('what did I write about muon optimizer tricks') == [muon['id'], grpo['id']]
+    assert ids('kubernetes') == []
+    assert ids('muon', since='2026-11-15') == [grpo['id']]
+    assert ids('', until='2026-11-15') == ids(tag='Optimizers') == [muon['id']]
+    assert 'orthogonalization' in notes.search('orthogonalization')['matches'][0]['snippet']
+    with pytest.raises(ValueError):
+        notes.search('muon', since='last week')
+    assert 'tags:' not in Path(grpo['path']).read_text()
+
+
 def test_publication_is_exact_snapshot_and_private_edits_do_not_leak(tmp_path):
     notes = VaultNotes(tmp_path)
     saved = notes.save(note())

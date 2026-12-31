@@ -54,6 +54,17 @@ your messages can become My take, and unchecked AI claims are listed as unsure.
 
 Keep the Mac awake and both processes running during the test. Stopping the
 tunnel closes the public URL. A new temporary tunnel gets a new hostname.
+Check what is broken with the link from `cloudflared`:
+
+```bash
+python -m scripts.mcp.claude_notes --check https://your-link.trycloudflare.com
+```
+
+It says whether the connector or the tunnel is down. Request times and status
+codes go to `~/.envoy/research-second-brain/connector.log`; keys, queries and
+note text are never logged. Saving a note with an existing source link or title
+returns that note instead of adding a duplicate.
+
 To rotate credentials, restart the connector with a new key and update Claude.
 
 ## What it does

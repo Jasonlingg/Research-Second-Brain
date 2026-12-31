@@ -57,6 +57,13 @@ experiment result or an approved plan.
 
 ## Blog-post workflow
 
+For an experiment or a project post, tell it as a chain of cause and effect:
+what the user wanted to know, what they tried, what went wrong, what changed
+because of it, and what is known now. Join steps with "but" or "so"; "and then"
+means the link is missing. Take the order and causes from dated records or the
+user, and ask when they are unclear. Never invent a cause to improve the story.
+Keep failed attempts, denominators and open questions.
+
 After reading a source, search for relevant existing vault notes and inspect them
 before proposing related links. Explain the connection; use `related_notes` for
 existing note IDs, never automatically imply that one paper proves another.

@@ -4,7 +4,7 @@ import json
 import os
 import re
 import stat
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from typing import Literal
@@ -32,6 +32,7 @@ class Note(BaseModel):
     my_take: str | None = Field(default=None, max_length=5000)
     my_take_basis: Literal['not_provided', 'user_supplied'] = 'not_provided'
     related_notes: list[str] = Field(default_factory=list, max_length=10)
+    tags: list[str] = Field(default_factory=list, max_length=10)
 
     @model_validator(mode='after')
     def personal_fields(self):
@@ -39,7 +40,21 @@ class Note(BaseModel):
             raise ValueError('A personal take requires explicitly user-supplied wording')
         if any(not re.fullmatch(r'note_[0-9a-f]{32}', identity) for identity in self.related_notes):
             raise ValueError('Related notes must use note IDs')
+        self.tags = list(dict.fromkeys(re.sub(r'[\s_]+', '-', tag.strip().lower()) for tag in self.tags))
+        if any(not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}', tag) for tag in self.tags):
+            raise ValueError('Tags use letters, numbers and dashes, up to 40 characters')
         return self
+
+
+STOPWORDS = set('a about an and are did do for from how i in is it me my note notes of on or that the '
+                'this to was what when with wrote'.split())
+
+
+def snippet(text, terms, size=240):
+    text = ' '.join(re.sub(r'```.*?```', ' ', text, flags=re.S).split())
+    hits = [at for at in (text.lower().find(term) for term in terms) if at >= 0]
+    start = max(0, min(hits, default=0) - 60)
+    return ('…' if start else '') + text[start:start + size] + ('…' if len(text) > start + size else '')
 
 
 def sha(raw):
@@ -150,6 +165,8 @@ class VaultNotes:
                 raise ValueError('Stale note hash; read the current note before editing')
             data = parsed.model_dump()
             body = data.pop('detail')
+            if not data['tags']:
+                data.pop('tags')  # Older readers reject fields they do not know.
             if old:
                 data['shared_at'] = old['note']['shared_at']
             header = {'id': identity, 'created_at': old['created_at'] if old else now,
@@ -179,6 +196,42 @@ class VaultNotes:
                 except (ValueError, OSError, KeyError, UnicodeError, yaml.YAMLError) as exc:
                     errors.append({'file': name, 'error': str(exc)[:200]})
         return {'matches': matches, 'errors': errors}
+
+    def search(self, query='', tag=None, source=None, since=None, until=None):
+        """Rank notes by matching words. A note can match without containing every word."""
+        since, until = (date.fromisoformat(d).isoformat() if d else None for d in (since, until))
+        if len(query) > 300:
+            raise ValueError('Search query exceeds 300 characters')
+        words = re.findall(r'\w+', query.lower())
+        terms = list(dict.fromkeys(w for w in words if w not in STOPWORDS)) or words
+        found = self.scan()
+        ranked = []
+        for record in found['matches']:
+            note = record['note']
+            day = (note['shared_at'] or record['created_at'])[:10]
+            if ((tag and re.sub(r'[\s_]+', '-', tag.strip().lower()) not in note['tags'])
+                    or (source and source.lower() not in f"{note['source_label']} {note['source_url']}".lower())
+                    or (since and day < since) or (until and day > until)):
+                continue
+            fields = ((8, note['title']), (6, ' '.join(note['tags'])), (3, note['summary']),
+                      (2, note['my_take'] or ''), (2, note['source_label']), (1, note['detail']))
+            scores = [sum(weight for weight, text in fields if term in text.lower()) for term in terms]
+            if terms and not any(scores):
+                continue
+            # Matching more of the words beats matching one word in the title.
+            ranked.append(((sum(map(bool, scores)), sum(scores), day), snippet(note['detail'], terms), record))
+        ranked.sort(key=lambda item: item[0], reverse=True)
+        return {'matches': [{**record, 'snippet': text, 'date': rank[2]} for rank, text, record in ranked],
+                'errors': found['errors']}
+
+    def similar(self, note):
+        """Existing notes with the same source link or the same title."""
+        def key(text):
+            return ' '.join(re.findall(r'\w+', text.lower()))
+        link = (note.source_url or '').rstrip('/')
+        return [r for r in self.scan()['matches']
+                if (link and link == (r['note']['source_url'] or '').rstrip('/'))
+                or key(note.title) == key(r['note']['title'])]
 
     @staticmethod
     def public(record):

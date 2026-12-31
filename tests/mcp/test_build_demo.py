@@ -52,7 +52,7 @@ def test_public_site_keeps_saved_receipts_and_study_data(tmp_path):
     expected_notes = {f"notes/{entry['id']}/index.html" for entry in
                       json.loads((ROOT / 'web/research.json').read_text())['entries']}
     assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == {
-        "ridge.svg", "beach.jpg", "favicon.svg", "favicon.ico", "figure.html", "figures.js", "labs.js", "index.html", "about/index.html", "admin/index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
+        "ridge.svg", "city-live.svg", "beach.jpg", "favicon.svg", "favicon.ico", "figure.html", "figures.js", "labs.js", "index.html", "about/index.html", "admin/index.html", "styles.css", "app.js", "research.json", "research.js", "demo.json", "case-study/index.html",
         "case-study/rl.html", "case-study/data.json", "rl.html", "research-mcp/index.html", "research-mcp/demo.json",
     } | expected_notes
     for identity, page in note_pages().items():

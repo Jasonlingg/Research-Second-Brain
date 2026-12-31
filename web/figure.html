@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data:">
 <title>Research figure</title>
 <style>
-body { margin: 0; color: #182822; font: 16px sans-serif; }
+body { margin: 0; color: #0e1932; font: 16px sans-serif; }
 main { padding: 8px 0; text-align: center; overflow: auto; }
 img { display: block; margin: auto; } svg, img { max-width: 100%; height: auto; }
 </style>
@@ -32,7 +32,14 @@ function load(path, css = false) {
   });
 }
 
+// Notes written for the earlier green theme keep their text; only the drawing changes.
+const palette = {"185343": "2447b0", "143e34": "101f57", "173f35": "101f57", "648879": "5b7fd0",
+  "77a18a": "4a86e0", "dcefd7": "cfe4ff", "f7f7ef": "f5f9ff", "aa552c": "2e86c8"};
+
 async function render({kind, text}) {
+  if (kind === "svg" || kind === "vega-lite") {
+    text = text.replace(/#([0-9a-f]{6})\b/gi, (hex, code) => palette[code.toLowerCase()] ? "#" + palette[code.toLowerCase()] : hex);
+  }
   if (kind === "svg") {
     // Image mode disables scripts and external references in note-supplied SVG.
     const image = new Image();
@@ -47,7 +54,7 @@ async function render({kind, text}) {
     output.append(image);
   } else if (kind === "mermaid") {
     await load("mermaid@11.12.2/dist/mermaid.min.js");
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: { fontFamily: "monospace", primaryColor: "#dcefd7", primaryTextColor: "#143e34", primaryBorderColor: "#618d7d", lineColor: "#426c60", fontSize: "16px" }, flowchart: {rankSpacing: 30, padding: 10}, suppressErrorRendering: true });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: { fontFamily: "monospace", primaryColor: "#cbd9fb", primaryTextColor: "#061b4c", primaryBorderColor: "#4162ad", lineColor: "#264488", fontSize: "16px" }, flowchart: {rankSpacing: 30, padding: 10}, suppressErrorRendering: true });
     const {svg} = await mermaid.render("diagram", text);
     output.innerHTML = svg;
   } else if (kind === "vega-lite") {
@@ -62,10 +69,10 @@ async function render({kind, text}) {
     spec.background ??= "transparent";
     spec.config = {
       font: "monospace",
-      mark: {color: "#185343"},
-      range: {category: ["#185343", "#80b492", "#aa552c", "#345587"]},
+      mark: {color: "#2447b0"},
+      range: {category: ["#2447b0", "#7cc0f8", "#101f57", "#8a9bc4"]},
       view: {stroke: null},
-      axis: {labelFontSize: 13, titleFontSize: 14, titlePadding: 12, gridColor: "#d7e1dc"},
+      axis: {labelFontSize: 13, titleFontSize: 14, titlePadding: 12, gridColor: "#cfd7e9"},
       ...spec.config
     };
     const runtime = vega.parse(vegaLite.compile(spec).spec);

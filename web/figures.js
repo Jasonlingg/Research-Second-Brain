@@ -55,18 +55,18 @@ function stockFlow(text, preview = false) {
   const box = document.createElement("div");
   box.className = "stock-flow";
   box.innerHTML = `<svg viewBox="0 0 360 248" role="img">
-    <g fill="none" stroke="#28564b" stroke-width="8">
+    <g fill="none" stroke="#0d2b71" stroke-width="8">
       <path d="M180 65V117H85V158 M180 117H275V158"/>
       <path class="pipe" d="M180 65V117H85V158"/>
       <path class="pipe" d="M180 65V117H275V158"/>
     </g>
-    <g fill="#eef3e9" stroke="#185343" stroke-width="2">
+    <g fill="#ddecff" stroke="#2447b0" stroke-width="2">
       <rect x="86" y="10" width="188" height="56"/>
       <rect x="15" y="157" width="140" height="68"/>
       <rect x="205" y="157" width="140" height="68"/>
     </g>
-    <g fill="#b3d9ba"><rect x="88" width="184"/><rect x="17" width="136" fill="#efceaa"/><rect x="207" width="136"/></g>
-    <path fill="#fff7df" stroke="#185343" stroke-width="2" d="M169 81L191 103V81L169 103Z M191 92H204 M204 84V100"/>
+    <g fill="#9cb5f0"><rect x="88" width="184"/><rect x="17" width="136" fill="#95c8eb"/><rect x="207" width="136"/></g>
+    <path fill="#dfedff" stroke="#2447b0" stroke-width="2" d="M169 81L191 103V81L169 103Z M191 92H204 M204 84V100"/>
     <g class="flow-labels"><text x="180" y="45"/><text x="85" y="209"/><text x="275" y="209"/>
       <text x="85" y="181"/><text x="275" y="181"/></g>
     </svg>`;

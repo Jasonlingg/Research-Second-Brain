@@ -2,7 +2,7 @@
 
 Start with the question the picture answers. Put the clearest figure first for the library card. Follow it with a sentence explaining what to notice and cite the source section, table or experiment. Label reconstructions and hypothetical examples. Keep captions understandable without color.
 
-Use Mermaid for relationships, SVG for spatial explanations, Vega-Lite for measured comparisons and fenced math for KaTeX. Keep labels under five words when possible. Split crowded graphs. Use pine #185343 for structure, mint #dcefd7 for context, and rust #aa552c for exceptions. Use a 320-unit viewBox and 15–17 unit labels for custom illustrations. Use only self-contained images with a title, no scripts or external resources.
+Use Mermaid for relationships, SVG for spatial explanations, Vega-Lite for measured comparisons and fenced math for KaTeX. Keep labels under five words when possible. Split crowded graphs. Use blue #2447b0 for structure, pale blue #cfe4ff for context, and sky #2e86c8 for exceptions. Use a 320-unit viewBox and 15–17 unit labels for custom illustrations. Use only self-contained images with a title, no scripts or external resources.
 
 ## Transformer example
 
@@ -11,13 +11,13 @@ Adapt the mask to the paper. This illustrative four-token causal mask shows whic
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 194" width="320">
 <title>Causal attention allows each query to attend to its own and earlier keys</title>
-<g fill="#185343" font-family="monospace" font-size="15">
+<g fill="#2447b0" font-family="monospace" font-size="15">
 <text x="100" y="19">Key position</text>
 <text x="9" y="47">Query</text>
 <text x="105" y="47" xml:space="preserve">1   2   3   4</text>
-<path fill="#dcefd7" d="M92 54h144v128H92z"/>
+<path fill="#cfe4ff" d="M92 54h144v128H92z"/>
 <path d="M92 54h36v32h36v32h36v32h36v32H92z"/>
-<path stroke="#f7f7ef" stroke-width="3" d="M128 54v128M164 54v128M200 54v128M92 86h144M92 118h144M92 150h144"/>
+<path stroke="#f5f9ff" stroke-width="3" d="M128 54v128M164 54v128M200 54v128M92 86h144M92 118h144M92 150h144"/>
 <text x="65" y="75">1<tspan x="65" dy="32">2</tspan><tspan x="65" dy="32">3</tspan><tspan x="65" dy="32">4</tspan></text>
 </g></svg>
 ```

@@ -16,7 +16,7 @@ def render(site):
             page.route('https://notebook.invalid/' + asset,
                        lambda r: r.fulfill(path=site / Path(r.request.url).name))
         page.route('https://notebook.invalid/', lambda r: r.fulfill(
-            content_type='text/html', body='<meta charset="utf-8"><style>body{margin:0;background:#eef3e9}iframe{width:100%;border:0;display:block}</style>'
+            content_type='text/html', body='<meta charset="utf-8"><style>body{margin:0;background:#ddecff}iframe{width:100%;border:0;display:block}</style>'
             '<script defer src="/figures.js"></script>' + markup))
         for note in sorted(site.glob('notes/*/index.html')):
             html = note.read_text()

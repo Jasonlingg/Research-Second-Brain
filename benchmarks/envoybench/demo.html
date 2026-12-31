@@ -8,19 +8,19 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f8f8ee; --surface: #fffef7; --raised: #e8f1df;
-      --hover: #eef6e5; --selected: #d8ecd0; --border: #c3d3bf;
-      --text: #172f2b; --muted: #425c53; --subtle: #51685f;
-      --pass: #25633c; --pass-bg: #eef5ef;
+      --bg: #f5f9ff; --surface: #f7faff; --raised: #d5e0fb;
+      --hover: #eef6e5; --selected: #c2d3fa; --border: #b1bfe1;
+      --text: #09183d; --muted: #2e4270; --subtle: #3d507c;
+      --pass: #25633c; --pass-bg: #e4f0ff;
       --partial: #815416; --partial-bg: #fbf5e9;
-      --fail: #a13237; --fail-bg: #fbedee; --accent: #145541;
+      --fail: #a13237; --fail-bg: #fbedee; --accent: #1d2f86;
       --mono: "SFMono-Regular", Menlo, Consolas, monospace;
       font: 14px/1.6 "Avenir Next", "Segoe UI", sans-serif;
       color: var(--text); background: var(--bg); font-synthesis: none;
       font-variant-numeric: tabular-nums;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(#34654d20 1px, transparent 1px) 0 0 / 16px 16px; }
+    body { margin: 0; background: radial-gradient(#16378320 1px, transparent 1px) 0 0 / 16px 16px; }
     [hidden] { display: none !important; }
     a { color: var(--accent); text-underline-offset: 3px; }
     button, input, textarea, select { font: inherit; color: inherit; }
@@ -31,7 +31,7 @@
     h1, h2, h3, h4 { text-wrap: balance; }
     p { text-wrap: pretty; }
     .shell { width: calc(100% - 64px); max-width: 1240px; margin: auto; }
-    .top { border-bottom: 2px solid #204d40; padding: 8px 0; }
+    .top { border-bottom: 2px solid #1d2f86; padding: 8px 0; }
     .topbar { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { color: var(--text); text-decoration: none; }
     .brand-name { font-size: 18px; font-weight: 650; }
@@ -57,7 +57,7 @@
     table { border-collapse: collapse; text-align: left; }
     .run-table, .question-table, .token-table, .retrieval-table { width: 100%; }
     .run-table th, .run-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .run-table th { background: #143c33; color: #f5faee; font: 600 13px var(--mono); white-space: nowrap; }
+    .run-table th { background: #101f57; color: #e9f3ff; font: 600 13px var(--mono); white-space: nowrap; }
     .run-table th:first-child { width: 30%; }
     .run-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
     .run-table tr:hover, .question-table tr:hover { background: var(--hover); }
@@ -181,17 +181,17 @@
     .brand, .topnav, .section-head h1, .section-head h2, .run-select, .run-table td:not(:first-child) { font-family: var(--mono); }
     .brand { display: flex; align-items: center; gap: 12px; letter-spacing: -.04em; }
     .brand::before {
-      content: ""; width: 26px; height: 26px; background: #185343;
+      content: ""; width: 26px; height: 26px; background: #2447b0;
       clip-path: polygon(0 100%,0 60%,23% 60%,23% 100%,38% 100%,38% 30%,61% 30%,61% 100%,77% 100%,77% 0,100% 0,100% 100%);
     }
     .brand-name small { font-family: "Avenir Next", "Segoe UI", sans-serif; letter-spacing: normal; }
     .topnav { font-size: 13px; }
-    .section-head h1 { letter-spacing: -.055em; text-shadow: 2px 2px #b6d8ab; }
+    .section-head h1 { letter-spacing: -.055em; text-shadow: 2px 2px #a0d9ff; }
     .card, .review-button, .step-button, .filter-button { border-radius: 0; }
-    .review-button, .step-button { border-color: var(--accent); box-shadow: 2px 2px #abc89a; }
-    .run-table-scroll { background: var(--surface); border: 2px solid #143c33; box-shadow: 4px 4px #abc89a; }
+    .review-button, .step-button { border-color: var(--accent); box-shadow: 2px 2px #7e9ce4; }
+    .run-table-scroll { background: var(--surface); border: 2px solid #101f57; box-shadow: 4px 4px #7e9ce4; }
     .run-table td:not(:first-child) { font-size: 14px; }
-    .run-table tbody tr:nth-child(even):not(:hover) { background: #f3f7ec; }
+    .run-table tbody tr:nth-child(even):not(:hover) { background: #e4f0ff; }
     .run-table td:last-child { font-family: inherit; }
     @media (min-width: 960px) {
       html:has(meta[name="envoybench-snapshot"]) .archive-note {

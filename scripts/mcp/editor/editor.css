@@ -9,8 +9,8 @@ button:disabled { opacity:.5; cursor:wait }
 #approve { margin-left:auto }
 #preview { width:100%; height:76vh; border:0 }
 #status { color:var(--muted); margin:8px 0 16px }
-#status.error { color:#972922 }
+#status.error { color:#226897 }
 label { display:block; margin-bottom:20px; font:13px var(--mono); color:var(--muted) }
-textarea { display:block; width:100%; background:transparent; border:0; border-bottom:1px solid #bbccaf; padding:8px 0; font:17px/1.6 var(--sans); color:var(--ink); resize:vertical }
+textarea { display:block; width:100%; background:transparent; border:0; border-bottom:1px solid #9bb0e0; padding:8px 0; font:17px/1.6 var(--sans); color:var(--ink); resize:vertical }
 textarea[name=title] { font:600 27px/1.3 var(--mono) }
-.locked { background:#e6efdf; padding:10px; margin:10px 0 20px; font:13px var(--mono) }
+.locked { background:#d5e0f9; padding:10px; margin:10px 0 20px; font:13px var(--mono) }

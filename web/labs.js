@@ -198,7 +198,7 @@
             const dot = document.createElementNS(svg.namespaceURI,"circle");
             dot.setAttribute("cx",x(q)); dot.setAttribute("cy",y(q));
             dot.setAttribute("r",q===p ? 6 : 3);
-            dot.setAttribute("fill",q===p ? "#ac421a" : "#185343");
+            dot.setAttribute("fill",q===p ? "#1a72ac" : "#2447b0");
             svg.append(dot);
           });
           view.append(node("div",metric+" · range "+fmt(low)+" to "+fmt(high)),svg,
@@ -225,12 +225,12 @@
           const curve = e => Array.from({length: 61}, (_, i) => min + (max - min) * i / 60)
             .map(l => px(l) + "," + py(at(l, e))).join(" ");
           const add = drawing("0 0 300 165", y + " against " + x);
-          add("line", {x1: 10, x2: 290, y1: 145, y2: 145, stroke: "#185343", "stroke-dasharray": "2 4"});
-          add("polyline", {points: curve(exponent), fill: "none", stroke: "#648879", "stroke-width": 2, "stroke-dasharray": "6 4"});
-          add("polyline", {points: curve(b), fill: "none", stroke: "#185343", "stroke-width": 3});
-          add("circle", {cx: px(log), cy: py(at(log, b)), r: 6, fill: "#ac421a"});
-          add("text", {x: 10, y: 160, "font-size": 11, fill: "#185343"}, "10^" + min);
-          add("text", {x: 290, y: 160, "font-size": 11, fill: "#185343", "text-anchor": "end"}, "10^" + max + " " + x);
+          add("line", {x1: 10, x2: 290, y1: 145, y2: 145, stroke: "#2447b0", "stroke-dasharray": "2 4"});
+          add("polyline", {points: curve(exponent), fill: "none", stroke: "#4864a4", "stroke-width": 2, "stroke-dasharray": "6 4"});
+          add("polyline", {points: curve(b), fill: "none", stroke: "#2447b0", "stroke-width": 3});
+          add("circle", {cx: px(log), cy: py(at(log, b)), r: 6, fill: "#1a72ac"});
+          add("text", {x: 10, y: 160, "font-size": 11, fill: "#2447b0"}, "10^" + min);
+          add("text", {x: 290, y: 160, "font-size": 11, fill: "#2447b0", "text-anchor": "end"}, "10^" + max + " " + x);
           view.append(node("div", "Solid: your β. Dashed: fitted β = " + exponent + ". Dotted: floor " + fmt(floor) + "."));
           summary.textContent = "At 10^" + log.toFixed(1) + " " + x + ", " + y + " ≈ " + at(log, b).toFixed(3) +
             ". Each 10× more removes " + (100 * (1 - 10 ** -b)).toFixed(0) + "% of the remaining gap to the floor.";
@@ -257,8 +257,8 @@
             return (150 + 60*(m[0][0]*x + m[0][1]*y)) + "," + (85 - 60*(m[1][0]*x + m[1][1]*y));
           }).join(" ");
           const add = drawing("0 0 300 170", "Unit circle after applying the matrix");
-          add("circle", {cx: 150, cy: 85, r: 60, fill: "none", stroke: "#648879", "stroke-width": 2, "stroke-dasharray": "5 4"});
-          add("polygon", {points, fill: "#185343", "fill-opacity": .25, stroke: "#185343", "stroke-width": 3});
+          add("circle", {cx: 150, cy: 85, r: 60, fill: "none", stroke: "#4864a4", "stroke-width": 2, "stroke-dasharray": "5 4"});
+          add("polygon", {points, fill: "#2447b0", "fill-opacity": .25, stroke: "#2447b0", "stroke-width": 3});
           const grid = node("div", "", "lab-matrix");
           grid.style.gridTemplateColumns = "repeat(2, 1fr)";
           m.flat().forEach(v => grid.append(node("span", v.toFixed(2))));

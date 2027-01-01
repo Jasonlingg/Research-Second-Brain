@@ -322,9 +322,9 @@ body {
 .intro {
   background: url("ridge.svg") bottom center / 100% auto no-repeat,
     linear-gradient(#f5f9ff00 6%, #d9efff 62%, #e9f6ff);
-  padding: clamp(28px,4vw,54px) 0 20.5%;
+  padding: clamp(28px,4vw,54px) 0 24.5%;
 }
-@media(min-width:781px) and (max-width:1180px) { .intro { padding-bottom: 32%; } }
+@media(min-width:781px) and (max-width:1180px) { .intro { padding-bottom: 38%; } }
 @media(prefers-reduced-motion:no-preference) {
   .intro { background-image: url("city-live.svg"), linear-gradient(#f5f9ff00 6%, #d9efff 62%, #e9f6ff); }
 }
@@ -338,9 +338,9 @@ body {
   border: 2px solid #3a5cc0; box-shadow: 4px 4px #7e9ce4;
 }
 .note-page article { background: #f1f7ff; max-width: 772px; padding: clamp(18px,4vw,48px); border: 1px solid #9bafdd; box-shadow: 5px 5px #acc1f2; }
-.note-page article::after { content: ""; display: block; background: url("ridge.svg") bottom center/100% auto no-repeat; aspect-ratio: 400/125; margin-top: 36px; }
+.note-page article::after { content: ""; display: block; background: url("ridge.svg") bottom center/100% auto no-repeat; aspect-ratio: 400/145; margin-top: 36px; }
 @media(max-width:780px) {
-  .intro { background-size: auto 180px, auto; background-position: 60% bottom, center; padding-bottom: 192px; }
+  .intro { background-size: auto 209px, auto; background-position: 60% bottom, center; padding-bottom: 244px; }
   .intro h1 { font-size: clamp(32px,8.6vw,54px); margin-bottom: 14px; }
   .note-page { padding-inline: 12px; }
   .wordmark { font-size: 18px; }
@@ -366,3 +366,38 @@ body {
   .lab-matrix .lit, .lab-link:last-child { animation:lab-step .24s ease-out; }
   @keyframes lab-step { from { transform:translateY(-4px); opacity:.5 } }
 }
+.dispatch h3, .note-page h1 { font-weight: 700; letter-spacing: -.045em; text-wrap: balance; }
+.dispatch h3 a { text-decoration: none; }
+.dispatch h3 a:hover, .dispatch h3 a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+/* Demo on the How it works page */
+.mcp-demo { margin: 28px 0 8px; }
+.demo-window { border: 2px solid #1d2f86; background: #f5f9ff; box-shadow: 6px 6px #7e9ce4; line-height: 1.5; }
+.demo-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #101f57; color: #d5e4ff; font: 12px var(--mono); }
+.demo-bar i { width: 9px; height: 9px; background: #7cc0f8; }
+.demo-bar i:nth-child(2) { background: #3f7fe6; }
+.demo-bar i:nth-child(3) { background: #cfe4ff; margin-right: 8px; }
+.demo-stage { display: grid; overflow: hidden; }
+.demo-scene { grid-area: 1/1; min-width: 0; }
+.demo-chat { display: flex; flex-direction: column; gap: 12px; padding: 18px; font-size: 15px; }
+.note-page .mcp-demo p { margin: 0; }
+.demo-you { align-self: flex-end; max-width: 84%; padding: 9px 13px; background: #2447b0; color: #fff; }
+.demo-you .typing span:first-child { border-right: 2px solid #a0d9ff; }
+.demo-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 12px var(--mono); }
+.demo-steps img { width: 24px; height: 24px; }
+.demo-steps span { padding: 4px 9px; border: 1px solid #9bafdd; color: #47598c; }
+.demo-steps span::before { content: "· "; }
+.demo-steps span.done { background: #cfe4ff; border-color: #2447b0; color: #101f57; }
+.demo-steps span.done::before { content: "✓ "; }
+.demo-note { padding: 14px 16px; background: #fff; border: 2px solid #3a5cc0; box-shadow: 4px 4px #acc1f2; }
+.demo-note small { display: block; color: #47598c; font: 12px var(--mono); }
+.note-page .mcp-demo .demo-title { margin: 4px 0 8px; font: 700 19px/1.3 var(--mono); letter-spacing: -.045em; color: var(--ink); }
+.demo-note blockquote { margin: 0 0 6px; padding-left: 12px; border-left: 4px solid #7cc0f8; }
+.note-page .mcp-demo .demo-take { margin-top: 10px; padding: 7px 10px; border: 2px dashed #7e9ce4; font-size: 14px; }
+.demo-blog { position: relative; display: flex; flex-direction: column; background: linear-gradient(#f5f9ff, #d9efff); opacity: 0; }
+.demo-blog .demo-head { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 2px solid #1d2f86; font: 700 15px var(--mono); letter-spacing: -.05em; }
+.demo-blog .demo-head img { width: 24px; height: 24px; }
+.demo-blog .demo-note { margin: auto 18px; }
+.demo-city { aspect-ratio: 400/108; background: url("ridge.svg") bottom center/100% auto no-repeat; }
+.demo-foot { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.demo-foot button { min-width: 74px; padding: 5px 10px; border: 1px solid #1d2f86; background: #f5f9ff; color: #101f57; font: 12px var(--mono); cursor: pointer; }

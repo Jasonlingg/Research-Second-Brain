@@ -7,6 +7,7 @@
   <title>How it works · Research Second Brain</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../figures.js" defer></script>
+  <script src="../mcp-demo.js" defer></script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -24,6 +25,34 @@
     <article>
       <h1>How this blog works</h1>
       <p class="dispatch-summary">I pick the topics, run the experiments and bring the opinions. AI helps me read, draws the diagrams and drafts the explanations.</p>
+      <figure class="mcp-demo">
+        <div class="demo-window" role="img" aria-label="Demo: I ask my assistant how GRPO works without a value model. It opens the paper, finds the passage and saves a private note. I approve the note and it becomes a post on this blog.">
+          <div class="demo-bar"><i></i><i></i><i></i>my research assistant</div>
+          <div class="demo-stage">
+            <div class="demo-scene demo-chat">
+              <div class="demo-you"><p data-type="0.5 3.2">How does GRPO work without a value model? Find it in the paper and save a note.</p></div>
+              <div class="demo-steps" data-at="3.6"><img src="../favicon.svg" alt=""><span class="done" data-done="4.5">Open paper</span><span class="done" data-done="5.4">Find passage</span><span class="done" data-done="6.3">Save private note</span></div>
+              <div class="demo-note" data-at="6.7">
+                <small>Private note · arXiv 2402.03300 · section 4.1.1</small>
+                <p class="demo-title">GRPO grades on a curve</p>
+                <blockquote data-at="7.2">“uses the average reward of multiple sampled outputs, produced in response to the same question, as the baseline”</blockquote>
+                <p class="demo-take" data-at="7.9"><strong>My take:</strong> I write this part myself</p>
+              </div>
+              <div class="demo-you" data-at="9.3"><p data-type="9.5 10.8">Looks good. Approve it for my blog.</p></div>
+            </div>
+            <div class="demo-scene demo-blog">
+              <div class="demo-head"><img src="../favicon.svg" alt="">Research Second Brain</div>
+              <div class="demo-note" data-at="12.6">
+                <small>New post · Reading notes</small>
+                <p class="demo-title">GRPO grades on a curve</p>
+                <p>It scores each answer against the average of its own group.</p>
+              </div>
+              <div class="demo-city"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="demo-foot"><span>A shortened recreation with an example post. The paper and the quote are real.</span><button type="button" hidden>Pause</button></figcaption>
+      </figure>
       <div class="note-copy">
         <h2 id="posts">How I make a post</h2>
         <ol class="note-flow">

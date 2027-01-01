@@ -64,6 +64,11 @@ means the link is missing. Take the order and causes from dated records or the
 user, and ask when they are unclear. Never invent a cause to improve the story.
 Keep failed attempts, denominators and open questions.
 
+Title a post with its surprise, tension or question in plain words, as you would
+tell a friend. Do not title it with the topic or method. The post must back the
+title up fully. Open on a concrete moment or result, not background, and let
+headings move the story along. Mark invented examples as invented.
+
 After reading a source, search for relevant existing vault notes and inspect them
 before proposing related links. Explain the connection; use `related_notes` for
 existing note IDs, never automatically imply that one paper proves another.

@@ -289,7 +289,7 @@ nav { font-size: 13px; }
 
 /* Field notebook */
 body {
-  background-color: #f5f9ff;
+  background: #f5f9ff radial-gradient(#16378320 1px, transparent 1px) 0 0 / 16px 16px;
 }
 .wordmark { display: inline-flex; align-items: center; gap: 6px; }
 .wordmark::before { width: 32px; height: 26px; margin-right: 5px; }

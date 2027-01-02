@@ -72,13 +72,15 @@ Never write a corny AI-style title:
 - no setup and punchline ("I trained X. It mostly learned Y.")
 - no "but" twist, cliffhanger, teaser, joke or rhetorical question
 - no drama or personification ("taught the model nothing", "Then it crashed")
+- no sentence punctuation: no periods, colons, commas, dashes, question marks or
+  quotation marks; write one short phrase (hyphens in names like Qwen3-8B are fine)
 - no vague headings ("The good news", "So what did it learn?")
 
 | Don't | Do |
 | --- | --- |
 | I trained a small model to read papers. It mostly learned to say "I don't know." | Fine-tuning Qwen3-8B to answer questions from research papers |
-| My model's score tripled. Its answers didn't get any better. | Base vs. fine-tuned Qwen3-8B on 40 paper questions |
-| 31 of my 40 training rounds taught the model nothing | GRPO pilot on Qwen3-8B: tied rewards in 31 of 40 groups |
+| My model's score tripled. Its answers didn't get any better. | Comparing base and fine-tuned Qwen3-8B on paper questions |
+| 31 of my 40 training rounds taught the model nothing | Tied rewards in a GRPO pilot on Qwen3-8B |
 | Then I split the score in two | Results by question type |
 
 Before saving, reread every title and heading on its own. If it sounds like a hook,

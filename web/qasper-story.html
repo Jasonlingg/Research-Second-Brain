@@ -31,15 +31,15 @@
   </ol>
   <ol class="story-beats">
     <li>
-      <h2>First version: 189 training examples</h2>
+      <h2>First version with 189 training examples</h2>
       <p>This model answered too early. The likely cause was a formatting bug. In training, a small marker only appeared before a final answer. When I ran the model, that marker appeared before every move, so every turn looked like time to answer.</p>
     </li>
     <li>
-      <h2>Second version: fixed training format</h2>
+      <h2>Second version with a fixed training format</h2>
       <p>I fixed the format, but then the model wouldn’t stop. On 38 of 40 questions, it used all ten steps it was allowed. When I checked the examples, 98 of the 189 took ten or more steps themselves. It may have been copying them.</p>
     </li>
     <li>
-      <h2>v5: fewer, shorter examples</h2>
+      <h2>Third version with fewer and shorter examples</h2>
       <p>So I cut the training set down. This version, v5, learned from 106 actions in 35 paper-reading sessions, most of them repaired with AI. I gave it and the original Qwen the same 40 questions. Runs without errors went from 18 to 39.</p>
     </li>
     <li>

@@ -11,7 +11,6 @@
   .story-beats > li::before { content: ""; position: absolute; left: -10px; top: 6px; width: 16px; height: 16px; background: #2447b0; }
   .story-beats h2 { font: 600 19px/1.4 var(--mono); letter-spacing: -.03em; margin: 0 0 6px; }
   .story-beats p { margin: 0 0 10px; }
-  .story-link { color: #2447b0; }
   .story-score { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; align-items: center; margin: 14px 0; padding: 16px; background: #e4f0ff; border: 2px solid #3a5cc0; font: 14px/1.4 var(--mono); }
   .story-score b { grid-column: 1 / -1; }
   .story-score b:not(:first-child) { margin-top: 8px; }
@@ -25,27 +24,27 @@
   @media (max-width: 600px) { .story { font-size: 16px; } .story-beats > li { padding-left: 20px; } .story-score { gap: 8px; padding: 12px; font-size: 13px; } }
 </style>
 <section class="story" aria-labelledby="story-title">
-  <h1 id="story-title">I trained a small model to read papers. It mostly learned to say “I don’t know.”</h1>
+  <h1 id="story-title">Fine-tuning Qwen3-8B to answer questions from research papers</h1>
   <p class="story-lede">I wanted to know if Qwen3-8B, a small open model, could dig through a paper, find the evidence and hand it to a bigger assistant. It gets a question and a paper, then writes Python to search and read it.</p>
   <ol class="story-arc" aria-label="How the model’s behavior changed">
-    <li><span>Quit too early</span></li><li><span>Wouldn’t stop</span></li><li><span>Stopped, but often refused</span></li>
+    <li><span>Answered too early</span></li><li><span>Hit the step limit</span></li><li><span>Finished, but refused too often</span></li>
   </ol>
   <ol class="story-beats">
     <li>
-      <h2><span class="story-link">First,</span> I showed it 189 examples. It answered too early.</h2>
-      <p>The likely cause was a formatting bug. In training, a small marker only appeared before a final answer. When I ran the model, that marker appeared before every move, so every turn looked like time to answer.</p>
+      <h2>First version: 189 training examples</h2>
+      <p>This model answered too early. The likely cause was a formatting bug. In training, a small marker only appeared before a final answer. When I ran the model, that marker appeared before every move, so every turn looked like time to answer.</p>
     </li>
     <li>
-      <h2><span class="story-link">So</span> I fixed the format. Then it wouldn’t stop.</h2>
-      <p>On 38 of 40 questions, it used all ten steps it was allowed. When I checked the examples, 98 of the 189 took ten or more steps themselves. It may have been copying them.</p>
+      <h2>Second version: fixed training format</h2>
+      <p>I fixed the format, but then the model wouldn’t stop. On 38 of 40 questions, it used all ten steps it was allowed. When I checked the examples, 98 of the 189 took ten or more steps themselves. It may have been copying them.</p>
     </li>
     <li>
-      <h2><span class="story-link">So</span> I used fewer, shorter examples. It looked like that worked.</h2>
-      <p>This version, v5, learned from 106 actions in 35 paper-reading sessions, most of them repaired with AI. I gave it and the original Qwen the same 40 questions. Runs without errors went from 18 to 39.</p>
+      <h2>v5: fewer, shorter examples</h2>
+      <p>So I cut the training set down. This version, v5, learned from 106 actions in 35 paper-reading sessions, most of them repaired with AI. I gave it and the original Qwen the same 40 questions. Runs without errors went from 18 to 39.</p>
     </li>
     <li>
-      <h2><span class="story-link">But</span> it wasn’t finding more answers.</h2>
-      <p>Half of those questions can’t be answered from the paper, and the right move is to say so. Splitting the score showed where the improvement came from:</p>
+      <h2>Results by question type</h2>
+      <p>But v5 wasn’t finding more answers. Half of those questions can’t be answered from the paper, and the right move is to say so. Splitting the score showed where the improvement came from:</p>
       <div class="story-score">
         <b>Answer was in the paper</b>
         <span>Original</span><i style="--n:3" aria-hidden="true"></i><span>3 / 20</span>
@@ -57,16 +56,16 @@
       <p>The whole gain came from refusing. A model that refused every question would get 20 out of 40 and beat both of them, without being useful at all.</p>
     </li>
     <li>
-      <h2><span class="story-link">So</span> I tried it without the agent.</h2>
-      <p>A basic keyword search picked the passages, and each model answered once. Word overlap with the reference answers went up, from 19.9 to 41.5 for the original and from 30.7 to 58.9 for v5. But v5 still refused 9 of the 20 questions that had answers. The two tests ran on different setups, so this is a hint and not a clean comparison.</p>
+      <h2>Test without the agent</h2>
+      <p>Next I took the agent out. A basic keyword search picked the passages, and each model answered once. Word overlap with the reference answers went up, from 19.9 to 41.5 for the original and from 30.7 to 58.9 for v5. But v5 still refused 9 of the 20 questions that had answers. The two tests ran on different setups, so this is a hint and not a clean comparison.</p>
     </li>
     <li>
-      <h2><span class="story-link">So</span> I tried rewarding good answers. There was almost nothing to reward.</h2>
-      <p>This was GRPO: the model tries each question four times and learns from which tries did better. On 31 of 40 questions, all four tries scored zero, so there was nothing to compare. It got nine updates before a timeout ended the run. In a small check afterwards, it got 1 out of 10, the same as before.</p>
+      <h2>GRPO pilot</h2>
+      <p>Then I tried rewarding good answers with GRPO: the model tries each question four times and learns from which tries did better. On 31 of 40 questions, all four tries scored zero, so there was nothing to compare. It got nine updates before a timeout ended the run. In a small check afterwards, it got 1 out of 10, the same as before.</p>
     </li>
   </ol>
   <div class="story-end">
-    <h2>Where that leaves me</h2>
+    <h2>Current status</h2>
     <p>Training made the model better at finishing. I haven’t shown that it got better at finding answers.</p>
     <p>Before training again, I need better-graded answers to learn from and a bigger set of questions it hasn’t seen.</p>
   </div>

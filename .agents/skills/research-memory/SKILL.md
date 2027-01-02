@@ -64,10 +64,26 @@ means the link is missing. Take the order and causes from dated records or the
 user, and ask when they are unclear. Never invent a cause to improve the story.
 Keep failed attempts, denominators and open questions.
 
-Title a post with its surprise, tension or question in plain words, as you would
-tell a friend. Do not title it with the topic or method. The post must back the
-title up fully. Open on a concrete moment or result, not background, and let
-headings move the story along. Mark invented examples as invented.
+Write plain, technical titles. Name the model, method, dataset or system and what
+was done or measured, as an engineer would label the work. This applies to post
+titles, section headings, summaries and link text. Save the storytelling for the body.
+
+Never write a corny AI-style title:
+- no setup and punchline ("I trained X. It mostly learned Y.")
+- no "but" twist, cliffhanger, teaser, joke or rhetorical question
+- no drama or personification ("taught the model nothing", "Then it crashed")
+- no vague headings ("The good news", "So what did it learn?")
+
+| Don't | Do |
+| --- | --- |
+| I trained a small model to read papers. It mostly learned to say "I don't know." | Fine-tuning Qwen3-8B to answer questions from research papers |
+| My model's score tripled. Its answers didn't get any better. | Base vs. fine-tuned Qwen3-8B on 40 paper questions |
+| 31 of my 40 training rounds taught the model nothing | GRPO pilot on Qwen3-8B: tied rewards in 31 of 40 groups |
+| Then I split the score in two | Results by question type |
+
+Before saving, reread every title and heading on its own. If it sounds like a hook,
+rewrite it as a label. The post must back the title up fully. Open the body on a
+concrete result, not background. Mark invented examples as invented.
 
 After reading a source, search for relevant existing vault notes and inspect them
 before proposing related links. Explain the connection; use `related_notes` for

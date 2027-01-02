@@ -79,7 +79,7 @@
     article.append(body, cover);
     const words = (item.detail + " " + item.next_check).trim().split(/\s+/).length;
     meta.append(el("span", `${Math.max(1, Math.ceil(words / 220))} min read`));
-    const read = el("a", "Read the story →", "text-link"); read.href = permalink.href;
+    const read = el("a", "Read the post →", "text-link"); read.href = permalink.href;
     article.append(read);
     const links = (item.related_notes || []).map(id => byId.get(id)).filter(Boolean);
     for (const link of links) {
